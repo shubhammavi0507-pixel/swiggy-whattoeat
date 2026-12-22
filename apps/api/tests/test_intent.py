@@ -359,3 +359,15 @@ def test_configured_gemini_http_flow(monkeypatch: pytest.MonkeyPatch) -> None:
     result = response.json()["data"]
     assert result["source"] == "gemini"
     assert result["hard_constraints"]["budget_paise"] == 11999
+
+
+def test_gemini_accepts_response_after_two_seconds() -> None:
+    async def delayed(request: httpx.Request) -> httpx.Response:
+        assert request.extensions["timeout"]["read"] >= 6
+        await asyncio.sleep(2.1)
+        return answer('{"facts":[{"field":"diet","span":"veg"}]}')
+
+    model = Gemini(SecretStr("fixture"), "test", httpx.MockTransport(delayed))
+    result = asyncio.run(extract_intent("veg under ₹100", model))
+    assert result.source == "gemini"
+    assert result.hard_constraints.budget_paise == 9999

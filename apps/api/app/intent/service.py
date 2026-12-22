@@ -90,8 +90,12 @@ def grounded(local: Intent, extraction: Extraction, text: str) -> Intent:
     )
 
 
+# Leave headroom for local ranking and the eight-second web proxy.
+APP_TIMEOUT = 6.0
+
+
 async def extract_intent(
-    text: str, provider: Provider | None, timeout: float = 2.0
+    text: str, provider: Provider | None, timeout: float = APP_TIMEOUT
 ) -> Intent:
     safe = PRIVATE.sub("[redacted]", text)
     if INJECTION.search(normalize(safe)):

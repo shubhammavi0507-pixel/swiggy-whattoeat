@@ -3,13 +3,33 @@
 import asyncio
 import os
 import sys
+from time import monotonic
 
 import httpx
 from app.accounts.auth import api_key, provider
 from app.catalogue.store import Unavailable, catalogue
-from app.intent.provider import configured_provider
-from app.intent.service import extract_intent
+from app.intent.models import Extraction
+from app.intent.provider import HTTP_TIMEOUT, Provider, configured_provider
+from app.intent.provider import Unavailable as GeminiError
+from app.intent.service import APP_TIMEOUT, extract_intent
 from fastapi import HTTPException
+
+
+class Diagnostic:
+    def __init__(self, model: Provider) -> None:
+        self.model = model
+        self.detail = ""
+
+    async def extract(self, text: str) -> Extraction:
+        try:
+            return await self.model.extract(text)
+        except GeminiError as exc:
+            if exc.args and isinstance(exc.args[0], int):
+                self.detail = f"HTTP {exc.args[0]}"
+            raise
+        except httpx.HTTPError as exc:
+            self.detail = type(exc).__name__
+            raise
 
 
 async def gemini() -> None:
@@ -21,12 +41,19 @@ async def gemini() -> None:
         ("Hindi", "मुझे ₹१०० तक तीखा शाकाहारी खाना चाहिए, २० मिनट में", 10000),
         ("Hinglish", "Mere paas 100 rupaye hain, spicy veg khana chahiye.", 10000),
     ):
-        result = await extract_intent(prompt, model)
+        check = Diagnostic(model)
+        start = monotonic()
+        result = await extract_intent(prompt, check, timeout=HTTP_TIMEOUT)
+        elapsed = monotonic() - start
         if result.source != "gemini" or result.hard_constraints.budget_paise != cap:
             raise SystemExit(
-                f"{language} failed ({result.fallback_reason or 'budget'})"
+                f"{language} failed ({result.fallback_reason or 'budget'}) after {elapsed:.1f}s {check.detail}".rstrip()
             )
-        print(f"{language} structured Gemini response and budget verified")
+        print(
+            f"{language} structured Gemini response and budget verified in {elapsed:.1f}s"
+        )
+        if elapsed >= APP_TIMEOUT:
+            print("Slower than the app deadline. The app would use local rules.")
 
 
 def supabase() -> None:

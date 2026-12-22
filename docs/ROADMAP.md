@@ -89,3 +89,4 @@ Gate — all ten criteria have evidence, no unresolved safety or authorization f
 - [ ] Run Firefox and WebKit on a runner with Playwright browser downloads and complete physical-device checks.
 
 - [x] Link assistant prompts to meal results, prioritize matches over incompatible mess entries and explain local fallback. Verified the spicy request at three Chromium viewport sizes.
+- [x] Allow slower Gemini responses and report latency and safe HTTP diagnostics in the provider check.

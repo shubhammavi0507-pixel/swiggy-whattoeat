@@ -7,6 +7,7 @@ import httpx
 import pytest
 from app.catalogue.fixtures import fixtures
 from app.intent.models import Evidence, Extraction
+from app.intent.provider import Unavailable
 
 
 class EvidenceProvider:
@@ -50,3 +51,14 @@ def test_staging_requires_hosted_data_and_email(
         check_providers.supabase()
     enabled = True
     check_providers.supabase()
+
+
+def test_diagnostic_reports_only_status(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Denied:
+        async def extract(self, text: str) -> Extraction:
+            raise Unavailable(403, "private response")
+
+    monkeypatch.setattr(check_providers, "configured_provider", Denied)
+    with pytest.raises(SystemExit, match="HTTP 403") as error:
+        asyncio.run(check_providers.gemini())
+    assert "private response" not in str(error.value)

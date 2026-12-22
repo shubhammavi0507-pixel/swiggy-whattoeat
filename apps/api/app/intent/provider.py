@@ -11,6 +11,8 @@ from pydantic import SecretStr
 
 from .models import Extraction
 
+HTTP_TIMEOUT = 20.0
+
 
 class Provider(Protocol):
     async def extract(self, text: str) -> Extraction: ...
@@ -61,7 +63,7 @@ class Gemini:
             },
         }
         async with httpx.AsyncClient(
-            timeout=2, transport=self.transport, follow_redirects=False
+            timeout=HTTP_TIMEOUT, transport=self.transport, follow_redirects=False
         ) as client:
             response = await client.post(
                 self.url,
@@ -77,7 +79,7 @@ class Gemini:
             )
             raise RateLimited
         if not response.is_success:
-            raise Unavailable
+            raise Unavailable(response.status_code)
         try:
             candidate = response.json()["candidates"][0]
             if candidate["finishReason"] != "STOP":
