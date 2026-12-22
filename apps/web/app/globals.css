@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #291f1a;
+  --color-brand: #fc8019;
+}
+@layer base {
+  body {
+    background: #fff9f4;
+    color: var(--color-ink);
+    font-family: "Plus Jakarta Sans Variable", sans-serif;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #9a3412;
+    outline-offset: 3px;
+  }
+}
+@layer components {
+  .wrap {
+    @apply mx-auto w-[91%] max-w-[1184px];
+  }
+  .round {
+    @apply size-11 grid place-items-center rounded-full border border-stone-200 hover:bg-orange-50;
+  }
+}
+@layer base {
+  h1 {
+    @apply text-3xl md:text-4xl tracking-[-.05em] font-extrabold;
+  }
+  h2 {
+    @apply text-[22px] md:text-[26px] tracking-[-.045em] font-extrabold leading-tight;
+  }
+  h3 {
+    @apply font-extrabold tracking-tight text-lg;
+  }
+  button:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+  summary {
+    @apply cursor-pointer;
+  }
+  select {
+    @apply cursor-pointer;
+  }
+}
+@layer components {
+  .navitem {
+    @apply relative flex items-center min-h-11 justify-center flex-col gap-1 text-[11px] lg:text-sm font-bold text-stone-600 hover:text-orange-800 aria-[current]:text-[#c44b00];
+  }
+  .navitem[aria-current]::after {
+    content: "";
+    @apply hidden lg:block w-6 h-[3px] rounded bg-brand absolute bottom-0;
+  }
+  .panel {
+    @apply border border-[#ebdfd6] bg-white rounded-3xl p-5 md:p-7 min-w-0;
+  }
+  .muted {
+    @apply text-sm text-stone-600 leading-relaxed;
+  }
+  .field {
+    @apply bg-white px-4 min-h-12 border border-stone-300 rounded-xl text-base w-full min-w-0;
+  }
+  .chip {
+    @apply px-3.5 min-h-11 inline-flex gap-1.5 items-center justify-center border border-[#edcfb7] rounded-full bg-white/85 hover:border-orange-500 font-bold text-[13px] aria-pressed:bg-orange-100 aria-pressed:text-orange-900 aria-pressed:border-orange-600;
+  }
+  .action {
+    @apply text-sm text-orange-800 inline-flex items-center min-h-11 gap-2 font-bold hover:underline;
+  }
+  .foodgrid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5;
+  }
+  .demo {
+    @apply text-xs uppercase tracking-widest font-extrabold text-orange-800;
+  }
+  .stack {
+    @apply flex flex-col gap-5;
+  }
+  .between {
+    @apply flex justify-between items-center gap-3;
+  }
+}
+.hero-art {
+  position: absolute;
+  width: min(21%, calc((100% - 710px) / 2));
+  top: 50%;
+  translate: 0 -50%;
+}
+@media (max-width: 999px) {
+  .hero-art {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  .hero-art {
+    display: block;
+    width: 77px;
+    top: 44px;
+  }
+  .hero-art:first-child {
+    left: -14px;
+  }
+  .hero-art:last-child {
+    right: -14px;
+  }
+}
+label:has(> .field) {
+  font-size: 13px;
+  font-weight: 700;
+  display: block;
+  min-width: 0;
+}
+label > .field {
+  margin-top: 6px;
+  font-weight: 500;
+}
+@media (min-width: 640px) and (max-width: 999px) {
+  .hero-art {
+    display: block;
+    top: 78px;
+    width: min(14%, calc((100% - 480px) / 2));
+  }
+}
+@media (max-width: 639px) {
+  .hero-art {
+    width: clamp(55px, 18vw, 87px);
+    top: 41px;
+  }
+  .hero-art:first-child {
+    left: 1%;
+  }
+  .hero-art:last-child {
+    right: 1%;
+  }
+  .search-chips {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 6px;
+    max-width: 390px;
+    margin-inline: auto;
+  }
+  .search-chips .chip {
+    grid-column: span 4;
+    padding-inline: 2px;
+    gap: 2px;
+    font-size: 12px;
+  }
+  .search-chips span ~ .chip {
+    grid-column: span 3;
+    font-size: clamp(10px, 3.2vw, 13px);
+  }
+  .search-chips .chip span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  .search-chips span ~ .chip {
+    flex-direction: column;
+    border-radius: 16px;
+  }
+  h2 {
+    font-size: 19px;
+  }
+}
+html {
+  scroll-padding-bottom: 95px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip,
+  .field,
+  .round {
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      box-shadow 150ms;
+  }
+}
+.field:focus-visible {
+  border-color: #fc8019;
+  box-shadow: 0 0 0 5px #fff0df;
+}

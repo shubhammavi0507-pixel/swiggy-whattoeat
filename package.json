@@ -1,0 +1,29 @@
+{
+  "name": "whattoeat",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "api": "uv run --project apps/api uvicorn app.main:app --app-dir apps/api --reload --reload-dir apps/api/app",
+    "web": "pnpm --filter web dev",
+    "dev": "concurrently -k 'pnpm api' 'pnpm web'",
+    "build": "pnpm --filter web build",
+    "contracts": "uv run --project apps/api python apps/api/export.py && openapi-typescript packages/contracts/openapi.json -o packages/contracts/api.d.ts",
+    "lint": "eslint apps/web tests playwright.config.ts && uv run --project apps/api ruff check apps/api",
+    "format": "prettier --write apps/web tests playwright.config.ts tsconfig.json eslint.config.mjs package.json && uv run --project apps/api ruff format apps/api",
+    "typecheck": "pnpm --filter web exec tsc --noEmit && tsc --noEmit && uv run --project apps/api mypy --strict apps/api",
+    "test": "uv run --project apps/api pytest apps/api && vitest run apps/web",
+    "e2e": "playwright test",
+    "format:check": "prettier --check apps/web tests playwright.config.ts tsconfig.json eslint.config.mjs package.json && uv run --project apps/api ruff format --check apps/api"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^24",
+    "concurrently": "^9",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "openapi-typescript": "^7",
+    "prettier": "^3",
+    "typescript": "~5.9.3",
+    "vitest": "^4"
+  }
+}

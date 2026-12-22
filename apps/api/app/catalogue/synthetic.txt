@@ -1,0 +1,222 @@
+# Fictional menu. Each block starts with campus index | restaurant | cuisine.
+# Dish name, paise, grams, illustrative kcal, protein g, taste, diet (V vegetarian, N non-vegetarian, P plant-based).
+@0|Tiffin Telescope|South Indian
+Idli Sambar 4500 220 230 8 mild P
+Medu Vada Pair 5500 150 320 9 savoury P
+Ghee Podi Idli 7000 210 330 9 spicy V
+Masala Dosa 8500 280 410 10 spicy P
+Onion Uttapam 8000 240 340 9 savoury P
+Rava Dosa 9000 220 360 8 mild V
+Ven Pongal 6500 250 380 11 mild V
+Curd Vada 6500 180 290 10 tangy V
+Mysore Masala Dosa 10000 310 460 12 spicy V
+Egg Dosa 9500 260 400 16 savoury N
+@0|Roll Number Nine|Kolkata
+Aloo Kathi Roll 5500 170 330 7 spicy P
+Egg Kathi Roll 6500 180 340 12 savoury N
+Double Egg Roll 8500 230 430 18 spicy N
+Paneer Kathi Roll 10500 240 470 17 creamy V
+Chicken Kathi Roll 11500 250 480 24 spicy N
+Chicken Egg Roll 13500 280 540 30 savoury N
+Mushroom Roll 9000 210 360 10 tangy P
+Kosha Chicken Rice 16500 400 620 31 spicy N
+Ghugni Chaat 5000 200 260 11 tangy P
+Aloo Dum Luchi 9500 290 480 10 savoury P
+@0|Copper Lunchbox|North Indian
+Rajma Chawal 9000 350 470 15 mild P
+Chole Chawal 8500 340 490 16 spicy P
+Dal Tadka Rice 8000 340 420 14 savoury V
+Kadhi Chawal 8500 340 430 13 tangy V
+Paneer Bhurji Roti 12500 320 560 23 spicy V
+Butter Chicken Rice 17500 400 690 33 creamy N
+Dal Makhani Naan 13500 340 590 19 creamy V
+Chicken Curry Roti 15500 370 570 31 spicy N
+Aloo Gobi Roti 8000 300 390 10 mild P
+Mini Veg Thali 11500 430 610 19 savoury V
+@0|Dum Society|Hyderabadi
+Veg Dum Biryani 11500 360 510 12 spicy V
+Egg Dum Biryani 13000 380 570 20 savoury N
+Chicken Dum Biryani 16500 430 710 34 spicy N
+Paneer Dum Biryani 14500 400 680 25 creamy V
+Mutton Dum Biryani 20000 400 730 32 spicy N
+Chicken 65 13000 180 450 28 spicy N
+Double Ka Meetha 6000 120 330 6 sweet V
+Bagara Rice 8000 280 430 8 savoury V
+Mirchi Salan Rice 10000 330 530 12 tangy P
+Soya Dum Biryani 12000 360 550 22 spicy P
+@0|Chaat Chapter|Street Food
+Pani Puri 4000 150 190 4 tangy P
+Sev Puri 5000 160 270 6 spicy P
+Dahi Puri 6500 190 300 8 creamy V
+Bhel Puri 4500 140 240 6 tangy P
+Papdi Chaat 6500 190 340 8 tangy V
+Aloo Tikki Chaat 7500 240 410 10 spicy V
+Samosa Chaat 6500 230 430 10 savoury V
+Ragda Pattice 8000 270 460 12 spicy P
+Corn Chaat 5500 180 210 7 mild P
+Dahi Bhalla 7000 210 300 10 creamy V
+@0|Wok Elective|Indo-Chinese
+Veg Hakka Noodles 9500 320 460 12 savoury P
+Chicken Hakka Noodles 13500 360 560 26 spicy N
+Egg Fried Rice 11000 330 490 17 savoury N
+Veg Fried Rice 9000 320 430 10 mild P
+Chilli Paneer 13500 250 530 21 spicy V
+Chicken Fried Rice 14000 370 570 29 smoky N
+Gobi Manchurian 9500 230 410 9 tangy P
+Schezwan Noodles 11000 310 470 11 spicy P
+Chilli Chicken 15500 270 470 32 spicy N
+Veg Manchow Soup 6000 240 160 6 savoury P
+@0|Ragi & Rain|Karnataka
+Bisi Bele Bath 7500 310 420 13 spicy V
+Kesari Bath 4500 130 290 4 sweet V
+Khara Bath 5500 210 310 7 savoury V
+Akki Roti Chutney 6500 200 330 6 spicy P
+Ragi Mudde Sambar 8500 350 420 12 mild P
+Lemon Rice 6000 260 360 8 tangy P
+Mangalore Buns 5500 160 390 7 sweet V
+Neer Dosa Chutney 7000 200 300 5 mild P
+Chicken Sukka Rice 16500 380 620 32 spicy N
+Mangalore Fish Curry Rice 18000 400 640 31 tangy N
+@1|Poha Press|Maharashtrian
+Kanda Poha 4000 200 260 6 mild P
+Sabudana Khichdi 7000 240 420 8 savoury P
+Misal Pav 7500 300 490 15 spicy P
+Vada Pav Pair 5000 190 430 9 spicy P
+Pav Bhaji 9500 340 530 12 savoury V
+Thalipeeth Curd 8000 240 380 13 tangy V
+Pithla Bhakri 9500 350 460 17 savoury P
+Kothimbir Vadi 6000 160 300 9 spicy P
+Puran Poli 5500 130 360 9 sweet V
+Kolhapuri Chicken Thali 19000 470 780 38 spicy N
+@1|Paratha Period|Punjabi
+Aloo Paratha 6000 190 340 8 mild V
+Gobi Paratha 6500 190 320 9 savoury V
+Paneer Paratha 8500 210 430 16 creamy V
+Mooli Paratha 6000 180 310 7 spicy V
+Amritsari Kulcha Chole 11000 350 580 18 spicy V
+Chole Bhature 10000 370 680 17 savoury V
+Sarson Saag Makki Roti 13500 360 530 14 mild V
+Keema Paratha 12500 230 510 22 spicy N
+Egg Paratha 8000 210 390 15 savoury N
+Chicken Tikka Paratha 14000 270 560 26 smoky N
+@1|Coastal Compass|Goan
+Goan Fish Thali 19500 460 700 34 tangy N
+Prawn Curry Rice 19000 390 590 30 spicy N
+Chicken Xacuti Rice 17000 390 630 32 spicy N
+Mushroom Xacuti Pao 12000 320 470 13 savoury P
+Ros Omelette Pao 9000 260 410 19 spicy N
+Potato Chops 7000 180 320 6 mild V
+Chana Ros Pao 8500 300 430 14 savoury P
+Goan Veg Pulao 11000 300 430 10 mild P
+Fish Fry Pao 14500 260 480 24 smoky N
+Coconut Bebinca 8000 100 350 6 sweet N
+@1|Steam Seminar|Himalayan
+Veg Steamed Momos 7500 200 280 9 mild P
+Chicken Steamed Momos 10500 210 340 21 savoury N
+Paneer Momos 10000 210 390 17 creamy V
+Chicken Jhol Momos 13000 330 440 23 spicy N
+Veg Jhol Momos 9500 320 360 10 tangy P
+Chicken Thukpa 14500 410 510 27 savoury N
+Veg Thukpa 10500 400 380 12 mild P
+Chicken Fried Momos 12000 220 460 22 spicy N
+Veg Fried Momos 9000 210 380 9 savoury P
+Mushroom Thukpa 11500 400 400 14 mild P
+@1|Dhokla Desk|Gujarati
+Khaman Dhokla 5000 160 260 10 sweet P
+Khandvi 6000 160 230 11 tangy V
+Methi Thepla Curd 7000 240 370 12 mild V
+Handvo 6500 200 340 12 savoury V
+Gujarati Dal Rice 9000 340 430 13 sweet V
+Undhiyu Puri 12500 350 590 14 spicy V
+Sev Tameta Rotli 9500 320 460 11 tangy P
+Khichdi Kadhi 9000 370 440 14 mild V
+Fafda Jalebi 7500 170 520 8 sweet V
+Gujarati Thali 15000 480 710 20 savoury V
+@1|Tandoor Theory|Tandoori
+Tandoori Chicken Quarter 14500 220 390 36 smoky N
+Chicken Malai Tikka 16500 220 470 35 creamy N
+Paneer Tikka 14000 220 490 23 smoky V
+Tandoori Mushroom 11000 210 320 12 spicy V
+Hara Bhara Kebab 9000 200 330 11 savoury V
+Chicken Seekh Kebab 14500 200 420 30 spicy N
+Tandoori Aloo 8000 230 350 7 smoky V
+Soya Chaap Tikka 11500 230 420 23 spicy V
+Tandoori Gobi 9000 210 280 9 smoky V
+Chicken Tikka Rice 16500 370 580 32 smoky N
+@1|Toast Tutorial|Mumbai Snacks
+Bombay Veg Sandwich 6500 190 330 9 savoury V
+Chutney Cheese Toast 8000 180 390 13 spicy V
+Anda Bhurji Pav 8500 260 430 18 spicy N
+Masala Omelette Pav 7500 230 390 16 savoury N
+Keema Pav 12500 300 550 26 spicy N
+Dabeli 4500 140 290 6 tangy P
+Masala Pav 6000 180 330 7 spicy V
+Cheese Pav Bhaji 12000 360 640 17 creamy V
+Tawa Pulao 9500 310 470 10 spicy V
+Bun Maska 5000 110 310 6 mild V
+@2|Banana Leaf Lab|Tamil
+Mini Idli Bowl 5000 190 220 7 mild P
+Podi Dosa 7500 220 360 9 spicy P
+Kuzhi Paniyaram 6000 180 290 7 savoury P
+Tomato Rice 6500 280 370 8 tangy P
+Curd Rice 6000 290 340 10 mild V
+Tamarind Rice 6500 260 390 9 tangy P
+Sambar Sadam 8000 330 430 14 savoury V
+Chettinad Chicken Rice 16000 380 620 32 spicy N
+Pepper Chicken Dosa 14000 300 510 25 spicy N
+Madurai Jigarthanda 8000 240 350 8 sweet V
+@2|Malabar Margin|Kerala
+Appam Veg Stew 9000 280 420 9 mild P
+Puttu Kadala 8500 310 460 15 savoury P
+Kerala Parotta Kurma 9500 300 570 11 creamy V
+Egg Roast Appam 11000 310 460 18 spicy N
+Malabar Chicken Biryani 17000 420 710 33 savoury N
+Fish Moilee Rice 18500 390 610 31 creamy N
+Avial Matta Rice 10000 340 440 11 mild V
+Chicken Stew Appam 14000 330 530 26 mild N
+Pazham Pori 4500 140 310 4 sweet P
+Kadala Curry Idiyappam 9500 310 430 13 spicy P
+@2|Andhra Annex|Andhra
+Gongura Rice 7500 280 410 9 tangy P
+Pesarattu 7000 230 340 14 savoury P
+Andhra Chicken Pulao 15500 400 640 32 spicy N
+Gongura Chicken Rice 16500 390 620 31 tangy N
+Pappu Rice 8500 340 430 15 mild V
+Pulihora 6500 270 380 8 tangy P
+Andhra Veg Meals 13000 460 640 20 spicy V
+Egg Pulusu Rice 11500 340 490 19 tangy N
+Gutti Vankaya Rice 11500 350 510 12 spicy P
+Punugulu Chutney 5000 160 320 7 spicy P
+@2|Millet Major|Indian Bowls
+Sprouted Moong Bowl 6500 220 210 14 tangy P
+Bajra Khichdi 9000 330 420 15 mild V
+Foxtail Millet Upma 7500 260 340 10 savoury P
+Chana Millet Salad 9500 310 390 17 tangy P
+Paneer Millet Bowl 14000 360 570 25 creamy V
+Chicken Millet Bowl 15500 380 580 34 smoky N
+Egg Millet Bowl 11000 330 460 21 spicy N
+Rajma Millet Bowl 10500 350 460 17 mild P
+Ragi Dosa 7500 240 310 9 mild P
+Moong Dal Chilla 8000 220 340 16 savoury P
+@2|Railway Revision|Bengali
+Luchi Cholar Dal 9000 290 510 14 savoury V
+Aloo Posto Rice 11000 340 460 10 mild P
+Kolkata Chicken Biryani 17500 440 720 33 spicy N
+Kolkata Egg Biryani 13500 400 620 21 savoury N
+Doi Mach Rice 18000 390 570 31 tangy N
+Shorshe Fish Rice 18000 390 580 30 spicy N
+Bengali Khichuri 9000 330 450 14 mild V
+Chicken Cutlet 9000 170 390 20 savoury N
+Vegetable Chop 4500 140 290 6 spicy P
+Mishti Doi 5000 130 180 6 sweet V
+@2|Chapati Club|Home Style
+Dal Roti 7000 310 410 15 mild V
+Aloo Matar Chapati 8000 320 420 11 savoury P
+Palak Paneer Roti 13500 350 530 22 creamy V
+Mixed Veg Chapati 8500 320 390 11 mild P
+Bhindi Masala Roti 9000 300 390 10 spicy P
+Egg Curry Chapati 10500 340 460 20 spicy N
+Chicken Masala Chapati 14500 360 550 31 spicy N
+Lauki Chana Dal Rice 8500 340 410 14 mild P
+Matar Paneer Rice 13000 370 570 20 creamy V
+Jeera Rice Dal Fry 9500 350 480 15 savoury V

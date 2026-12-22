@@ -1,0 +1,41 @@
+services:
+  api:
+    build: ./apps/api
+    environment:
+      CATALOGUE_PROVIDER: ${CATALOGUE_PROVIDER:-fixture}
+      INTENT_PROVIDER: ${INTENT_PROVIDER:-local}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      DATABASE_URL: ${DATABASE_URL:-}
+      GROUP_DATABASE_URL:
+      GROUP_DB_PATH: /state/groups.db
+      ACCOUNT_DB_PATH: /state/accounts.db
+      ANALYTICS_GRANTS:
+      SUPABASE_URL:
+      SUPABASE_PUBLISHABLE_KEY:
+      SUPABASE_ANON_KEY:
+      MATCH_WEIGHTS:
+    volumes: ["group_state:/state"]
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/v1/health/live', timeout=2)"]
+      interval: 10s
+      timeout: 4s
+      retries: 3
+  db:
+    image: postgres:17-alpine
+    profiles: ["database"]
+    environment:
+      POSTGRES_DB: whattoeat
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    ports: ["127.0.0.1:55432:5432"]
+    volumes:
+      - catalogue:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d whattoeat"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  catalogue:
+  group_state:

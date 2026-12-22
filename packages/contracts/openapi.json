@@ -1,0 +1,5268 @@
+{
+  "components": {
+    "schemas": {
+      "Access": {
+        "properties": {
+          "lifetime": {
+            "default": 0,
+            "title": "Lifetime",
+            "type": "integer"
+          },
+          "token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Token"
+          }
+        },
+        "title": "Access",
+        "type": "object"
+      },
+      "Account": {
+        "additionalProperties": false,
+        "properties": {
+          "demo": {
+            "title": "Demo",
+            "type": "boolean"
+          },
+          "remaining_seconds": {
+            "title": "Remaining Seconds",
+            "type": "integer"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/State"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "demo",
+          "remaining_seconds",
+          "state"
+        ],
+        "title": "Account",
+        "type": "object"
+      },
+      "Campus": {
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "City",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "synthetic": {
+            "const": true,
+            "default": true,
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "timezone": {
+            "const": "Asia/Kolkata",
+            "default": "Asia/Kolkata",
+            "title": "Timezone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "city"
+        ],
+        "title": "Campus",
+        "type": "object"
+      },
+      "Cart": {
+        "additionalProperties": false,
+        "properties": {
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Lines",
+            "type": "array"
+          }
+        },
+        "required": [
+          "campus_id",
+          "lines"
+        ],
+        "title": "Cart",
+        "type": "object"
+      },
+      "Checkout": {
+        "additionalProperties": false,
+        "properties": {
+          "acknowledge_weekly_overage": {
+            "title": "Acknowledge Weekly Overage",
+            "type": "boolean"
+          },
+          "quote": {
+            "$ref": "#/components/schemas/Quote"
+          },
+          "version": {
+            "minimum": 0.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "quote",
+          "acknowledge_weekly_overage"
+        ],
+        "title": "Checkout",
+        "type": "object"
+      },
+      "CompareRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "entry": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MenuEntry"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "memory": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FoodMemory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mode": {
+            "default": "auto",
+            "enum": [
+              "auto",
+              "single",
+              "combo"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preference"
+          },
+          "recent_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Recent Ids",
+            "type": "array"
+          },
+          "seed": {
+            "default": 0,
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "window_id": {
+            "format": "uuid",
+            "title": "Window Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "campus_id",
+          "window_id"
+        ],
+        "title": "CompareRequest",
+        "type": "object"
+      },
+      "Comparison": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "boolean"
+          },
+          "additional_paise": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Additional Paise"
+          },
+          "dish": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dish"
+          },
+          "personal": {
+            "title": "Personal",
+            "type": "boolean"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "mess",
+              "alternative",
+              "unknown",
+              "planned"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "window_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window Id"
+          }
+        },
+        "required": [
+          "active",
+          "personal",
+          "status",
+          "reason"
+        ],
+        "title": "Comparison",
+        "type": "object"
+      },
+      "Confirmation": {
+        "additionalProperties": false,
+        "properties": {
+          "receipt": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "state": {
+            "$ref": "#/components/schemas/State"
+          }
+        },
+        "required": [
+          "receipt",
+          "state"
+        ],
+        "title": "Confirmation",
+        "type": "object"
+      },
+      "Coupon": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "discount_paise": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Discount Paise",
+            "type": "integer"
+          },
+          "ends_at": {
+            "format": "date-time",
+            "title": "Ends At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "minimum_paise": {
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Minimum Paise",
+            "type": "integer"
+          },
+          "restaurant_id": {
+            "format": "uuid",
+            "title": "Restaurant Id",
+            "type": "string"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
+          },
+          "synthetic": {
+            "const": true,
+            "default": true,
+            "title": "Synthetic",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "restaurant_id",
+          "code",
+          "minimum_paise",
+          "discount_paise",
+          "starts_at",
+          "ends_at"
+        ],
+        "title": "Coupon",
+        "type": "object"
+      },
+      "Credentials": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "maxLength": 254,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "title": "Email",
+            "type": "string"
+          },
+          "password": {
+            "format": "password",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Password",
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "Credentials",
+        "type": "object"
+      },
+      "Daily": {
+        "properties": {
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "mess": {
+            "default": 0,
+            "title": "Mess",
+            "type": "integer"
+          },
+          "orders": {
+            "default": 0,
+            "title": "Orders",
+            "type": "integer"
+          },
+          "requests": {
+            "default": 0,
+            "title": "Requests",
+            "type": "integer"
+          },
+          "selected": {
+            "default": 0,
+            "title": "Selected",
+            "type": "integer"
+          },
+          "value": {
+            "default": 0,
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "day"
+        ],
+        "title": "Daily",
+        "type": "object"
+      },
+      "Decision": {
+        "properties": {
+          "alternatives": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Alternatives",
+            "type": "array"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Intent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limitation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limitation"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/Match"
+            },
+            "title": "Matches",
+            "type": "array"
+          },
+          "mess": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Comparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minimum_paise": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Paise"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preference"
+          }
+        },
+        "required": [
+          "preferences"
+        ],
+        "title": "Decision",
+        "type": "object"
+      },
+      "Dish": {
+        "additionalProperties": false,
+        "properties": {
+          "allergens": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allergens"
+          },
+          "cuisine": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Cuisine",
+            "type": "string"
+          },
+          "diet": {
+            "enum": [
+              "vegan",
+              "vegetarian",
+              "non-vegetarian"
+            ],
+            "title": "Diet",
+            "type": "string"
+          },
+          "eta_minutes": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 180.0,
+            "title": "Eta Minutes",
+            "type": "integer"
+          },
+          "grams": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 2000.0,
+            "title": "Grams",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kcal": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 5000.0,
+            "title": "Kcal",
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "packaging_paise": {
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Packaging Paise",
+            "type": "integer"
+          },
+          "portion": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Portion",
+            "type": "string"
+          },
+          "price_paise": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Price Paise",
+            "type": "integer"
+          },
+          "protein_g": {
+            "minimum": 0.0,
+            "title": "Protein G",
+            "type": "integer"
+          },
+          "restaurant_id": {
+            "format": "uuid",
+            "title": "Restaurant Id",
+            "type": "string"
+          },
+          "stock": {
+            "minimum": 0.0,
+            "title": "Stock",
+            "type": "integer"
+          },
+          "synthetic": {
+            "const": true,
+            "default": true,
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "tastes": {
+            "items": {
+              "enum": [
+                "mild",
+                "tangy",
+                "spicy",
+                "sweet",
+                "savoury",
+                "smoky",
+                "creamy"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Tastes",
+            "type": "array"
+          },
+          "version": {
+            "default": 1,
+            "exclusiveMinimum": 0.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "diet",
+          "restaurant_id",
+          "cuisine",
+          "tastes",
+          "portion",
+          "grams",
+          "kcal",
+          "protein_g",
+          "price_paise",
+          "packaging_paise",
+          "eta_minutes",
+          "stock"
+        ],
+        "title": "Dish",
+        "type": "object"
+      },
+      "Feedback": {
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "format": "uuid",
+            "title": "Order Id",
+            "type": "string"
+          },
+          "rating": {
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Rating",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "order_id",
+          "rating"
+        ],
+        "title": "Feedback",
+        "type": "object"
+      },
+      "FoodMemory": {
+        "additionalProperties": false,
+        "properties": {
+          "cuisines": {
+            "additionalProperties": {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "maxProperties": 40,
+            "propertyNames": {
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "title": "Cuisines",
+            "type": "object"
+          },
+          "disliked": {
+            "items": {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Disliked",
+            "type": "array"
+          },
+          "feedback": {
+            "additionalProperties": {
+              "maximum": 1.0,
+              "minimum": -1.0,
+              "type": "integer"
+            },
+            "maxProperties": 50,
+            "propertyNames": {
+              "format": "uuid"
+            },
+            "title": "Feedback",
+            "type": "object"
+          }
+        },
+        "title": "FoodMemory",
+        "type": "object"
+      },
+      "GroupView": {
+        "properties": {
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "conflict": {
+            "title": "Conflict",
+            "type": "boolean"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/Roster"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "preferences": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Requirements"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Summary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "campus_id",
+          "revision",
+          "expires_at",
+          "position",
+          "members",
+          "preferences",
+          "conflict",
+          "result"
+        ],
+        "title": "GroupView",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HardConstraints": {
+        "additionalProperties": false,
+        "properties": {
+          "allergens": {
+            "items": {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Allergens",
+            "type": "array"
+          },
+          "budget_paise": {
+            "anyOf": [
+              {
+                "maximum": 10000000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Paise"
+          },
+          "budget_scope": {
+            "anyOf": [
+              {
+                "enum": [
+                  "total",
+                  "per_person"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Scope"
+          },
+          "diet": {
+            "anyOf": [
+              {
+                "enum": [
+                  "vegetarian",
+                  "vegan",
+                  "non-vegetarian",
+                  "jain"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diet"
+          },
+          "excluded_foods": {
+            "items": {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Excluded Foods",
+            "type": "array"
+          },
+          "group_size": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Size"
+          },
+          "max_delivery_minutes": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Delivery Minutes"
+          }
+        },
+        "title": "HardConstraints",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "demo_data": {
+            "const": true,
+            "title": "Demo Data",
+            "type": "boolean"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data",
+          "demo_data",
+          "simulated"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "Intent": {
+        "additionalProperties": false,
+        "properties": {
+          "clarification_question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clarification Question"
+          },
+          "fallback_reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "unconfigured",
+                  "timeout",
+                  "rate_limited",
+                  "unavailable",
+                  "invalid_response",
+                  "unsafe_input"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Reason"
+          },
+          "hard_constraints": {
+            "$ref": "#/components/schemas/HardConstraints"
+          },
+          "soft_preferences": {
+            "$ref": "#/components/schemas/SoftPreferences"
+          },
+          "source": {
+            "default": "local",
+            "enum": [
+              "local",
+              "gemini"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "hard_constraints",
+          "soft_preferences"
+        ],
+        "title": "Intent",
+        "type": "object"
+      },
+      "IntentRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "IntentRequest",
+        "type": "object"
+      },
+      "Item": {
+        "additionalProperties": false,
+        "properties": {
+          "allergens": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allergens"
+          },
+          "diet": {
+            "enum": [
+              "vegan",
+              "vegetarian",
+              "non-vegetarian"
+            ],
+            "title": "Diet",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "included": {
+            "default": true,
+            "title": "Included",
+            "type": "boolean"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "synthetic": {
+            "const": true,
+            "default": true,
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "verified": {
+            "default": true,
+            "title": "Verified",
+            "type": "boolean"
+          },
+          "window_id": {
+            "format": "uuid",
+            "title": "Window Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "diet",
+          "window_id"
+        ],
+        "title": "Item",
+        "type": "object"
+      },
+      "Join": {
+        "additionalProperties": false,
+        "properties": {
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "code": {
+            "pattern": "^[A-Za-z2-9]{12}$",
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 32,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "campus_id",
+          "name",
+          "code"
+        ],
+        "title": "Join",
+        "type": "object"
+      },
+      "LearnedDish": {
+        "additionalProperties": false,
+        "properties": {
+          "cuisine": {
+            "title": "Cuisine",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "cuisine"
+        ],
+        "title": "LearnedDish",
+        "type": "object"
+      },
+      "Line": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "quantity": {
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Quantity",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "quantity"
+        ],
+        "title": "Line",
+        "type": "object"
+      },
+      "Listing": {
+        "properties": {
+          "dish": {
+            "$ref": "#/components/schemas/Dish"
+          },
+          "quote": {
+            "$ref": "#/components/schemas/Quote"
+          }
+        },
+        "required": [
+          "dish",
+          "quote"
+        ],
+        "title": "Listing",
+        "type": "object"
+      },
+      "Match": {
+        "properties": {
+          "dish_id": {
+            "format": "uuid",
+            "title": "Dish Id",
+            "type": "string"
+          },
+          "dish_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Dish Ids",
+            "type": "array"
+          },
+          "eta_minutes": {
+            "title": "Eta Minutes",
+            "type": "integer"
+          },
+          "names": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Names",
+            "type": "array"
+          },
+          "normalized": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Normalized",
+            "type": "object"
+          },
+          "points": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Points",
+            "type": "object"
+          },
+          "quote": {
+            "$ref": "#/components/schemas/Quote"
+          },
+          "rating_tenths": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating Tenths"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "score": {
+            "title": "Score",
+            "type": "integer"
+          },
+          "shares": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Shares",
+            "type": "array"
+          }
+        },
+        "required": [
+          "dish_id",
+          "score",
+          "points",
+          "shares",
+          "quote",
+          "dish_ids",
+          "names",
+          "eta_minutes",
+          "reasons",
+          "normalized",
+          "rating_tenths"
+        ],
+        "title": "Match",
+        "type": "object"
+      },
+      "Meal": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "main_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Main Id"
+          },
+          "window": {
+            "$ref": "#/components/schemas/Window"
+          }
+        },
+        "required": [
+          "main_id",
+          "window",
+          "items"
+        ],
+        "title": "Meal",
+        "type": "object"
+      },
+      "Memory": {
+        "additionalProperties": false,
+        "properties": {
+          "cuisines": {
+            "additionalProperties": {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "maxProperties": 200,
+            "propertyNames": {
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "title": "Cuisines",
+            "type": "object"
+          },
+          "disliked": {
+            "items": {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Disliked",
+            "type": "array"
+          },
+          "feedback": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Vote"
+            },
+            "maxProperties": 50,
+            "propertyNames": {
+              "format": "uuid"
+            },
+            "title": "Feedback",
+            "type": "object"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          }
+        },
+        "title": "Memory",
+        "type": "object"
+      },
+      "MenuEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "checked": {
+            "title": "Checked",
+            "type": "boolean"
+          },
+          "cuisine": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cuisine"
+          },
+          "diet": {
+            "enum": [
+              "vegan",
+              "vegetarian",
+              "non-vegetarian"
+            ],
+            "title": "Diet",
+            "type": "string"
+          },
+          "included": {
+            "title": "Included",
+            "type": "boolean"
+          },
+          "ingredients": {
+            "items": {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 15,
+            "title": "Ingredients",
+            "type": "array"
+          },
+          "name": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "portion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portion"
+          },
+          "taste": {
+            "anyOf": [
+              {
+                "enum": [
+                  "mild",
+                  "tangy",
+                  "spicy",
+                  "sweet",
+                  "savoury",
+                  "smoky",
+                  "creamy"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taste"
+          },
+          "window_id": {
+            "format": "uuid",
+            "title": "Window Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "window_id",
+          "name",
+          "diet",
+          "included",
+          "checked"
+        ],
+        "title": "MenuEntry",
+        "type": "object"
+      },
+      "Page_Listing_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Listing"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "Page[Listing]",
+        "type": "object"
+      },
+      "Page_StoreInfo_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StoreInfo"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "Page[StoreInfo]",
+        "type": "object"
+      },
+      "Portion": {
+        "properties": {
+          "delivery": {
+            "title": "Delivery",
+            "type": "integer"
+          },
+          "discount": {
+            "title": "Discount",
+            "type": "integer"
+          },
+          "dish": {
+            "title": "Dish",
+            "type": "string"
+          },
+          "dish_id": {
+            "format": "uuid",
+            "title": "Dish Id",
+            "type": "string"
+          },
+          "food": {
+            "title": "Food",
+            "type": "integer"
+          },
+          "packaging": {
+            "title": "Packaging",
+            "type": "integer"
+          },
+          "platform": {
+            "title": "Platform",
+            "type": "integer"
+          },
+          "score": {
+            "title": "Score",
+            "type": "integer"
+          },
+          "tax": {
+            "title": "Tax",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "dish_id",
+          "dish",
+          "score",
+          "food",
+          "packaging",
+          "delivery",
+          "platform",
+          "discount",
+          "tax",
+          "total"
+        ],
+        "title": "Portion",
+        "type": "object"
+      },
+      "Preference": {
+        "additionalProperties": false,
+        "properties": {
+          "allergens": {
+            "items": {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 40,
+            "title": "Allergens",
+            "type": "array"
+          },
+          "budget": {
+            "anyOf": [
+              {
+                "maximum": 10000000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget"
+          },
+          "diet": {
+            "default": "any",
+            "enum": [
+              "any",
+              "vegetarian",
+              "non-vegetarian",
+              "vegan"
+            ],
+            "title": "Diet",
+            "type": "string"
+          },
+          "excluded_foods": {
+            "items": {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 40,
+            "title": "Excluded Foods",
+            "type": "array"
+          },
+          "hunger": {
+            "default": "",
+            "enum": [
+              "",
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Hunger",
+            "type": "string"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes"
+          },
+          "mood": {
+            "default": "",
+            "enum": [
+              "",
+              "Spicy",
+              "Comfort",
+              "Light",
+              "Sweet"
+            ],
+            "title": "Mood",
+            "type": "string"
+          },
+          "soft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SoftPreferences"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "term": {
+            "default": "",
+            "maxLength": 80,
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "title": "Preference",
+        "type": "object"
+      },
+      "Preview": {
+        "additionalProperties": false,
+        "properties": {
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "people": {
+            "items": {
+              "$ref": "#/components/schemas/Requirements"
+            },
+            "maxItems": 6,
+            "minItems": 2,
+            "title": "People",
+            "type": "array"
+          }
+        },
+        "required": [
+          "campus_id",
+          "people"
+        ],
+        "title": "Preview",
+        "type": "object"
+      },
+      "Profile": {
+        "additionalProperties": false,
+        "properties": {
+          "campus": {
+            "format": "uuid",
+            "title": "Campus",
+            "type": "string"
+          },
+          "cap": {
+            "anyOf": [
+              {
+                "maximum": 10000000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap"
+          },
+          "cart": {
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "maxItems": 20,
+            "title": "Cart",
+            "type": "array"
+          },
+          "choices": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "maxProperties": 500,
+            "title": "Choices",
+            "type": "object"
+          },
+          "coupon": {
+            "default": "",
+            "maxLength": 32,
+            "pattern": "^[A-Z0-9_-]*$",
+            "title": "Coupon",
+            "type": "string"
+          },
+          "diet": {
+            "anyOf": [
+              {
+                "enum": [
+                  "vegan",
+                  "vegetarian",
+                  "non-vegetarian"
+                ],
+                "type": "string"
+              },
+              {
+                "const": "any",
+                "type": "string"
+              }
+            ],
+            "default": "any",
+            "title": "Diet"
+          },
+          "entries": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/MenuEntry"
+            },
+            "maxProperties": 63,
+            "propertyNames": {
+              "format": "uuid"
+            },
+            "title": "Entries",
+            "type": "object"
+          },
+          "favorites": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Favorites",
+            "type": "array"
+          },
+          "memory": {
+            "$ref": "#/components/schemas/Memory"
+          },
+          "mess": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Mess",
+            "type": "array"
+          },
+          "name": {
+            "default": "Aarav",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "target": {
+            "default": 100000,
+            "exclusiveMinimum": 0.0,
+            "maximum": 10000000.0,
+            "title": "Target",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "campus"
+        ],
+        "title": "Profile",
+        "type": "object"
+      },
+      "Proposal": {
+        "properties": {
+          "combined": {
+            "title": "Combined",
+            "type": "integer"
+          },
+          "eta_minutes": {
+            "title": "Eta Minutes",
+            "type": "integer"
+          },
+          "lowest": {
+            "title": "Lowest",
+            "type": "integer"
+          },
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/Portion"
+            },
+            "title": "Meals",
+            "type": "array"
+          },
+          "quote": {
+            "$ref": "#/components/schemas/Quote"
+          },
+          "restaurant": {
+            "title": "Restaurant",
+            "type": "string"
+          },
+          "restaurant_id": {
+            "format": "uuid",
+            "title": "Restaurant Id",
+            "type": "string"
+          },
+          "savings": {
+            "title": "Savings",
+            "type": "integer"
+          },
+          "separate": {
+            "title": "Separate",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "restaurant_id",
+          "restaurant",
+          "meals",
+          "quote",
+          "lowest",
+          "combined",
+          "separate",
+          "savings",
+          "eta_minutes"
+        ],
+        "title": "Proposal",
+        "type": "object"
+      },
+      "Query": {
+        "additionalProperties": false,
+        "properties": {
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "synthetic",
+              "observed"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "start": {
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "campus_id",
+          "start",
+          "end",
+          "source"
+        ],
+        "title": "Query",
+        "type": "object"
+      },
+      "Quote": {
+        "additionalProperties": false,
+        "properties": {
+          "coupon_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coupon Id"
+          },
+          "delivery_paise": {
+            "title": "Delivery Paise",
+            "type": "integer"
+          },
+          "discount_paise": {
+            "title": "Discount Paise",
+            "type": "integer"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "packaging_paise": {
+            "title": "Packaging Paise",
+            "type": "integer"
+          },
+          "platform_paise": {
+            "title": "Platform Paise",
+            "type": "integer"
+          },
+          "policy_version": {
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "subtotal_paise": {
+            "title": "Subtotal Paise",
+            "type": "integer"
+          },
+          "tax_paise": {
+            "title": "Tax Paise",
+            "type": "integer"
+          },
+          "total_paise": {
+            "title": "Total Paise",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "subtotal_paise",
+          "packaging_paise",
+          "delivery_paise",
+          "platform_paise",
+          "discount_paise",
+          "tax_paise",
+          "total_paise",
+          "coupon_id",
+          "policy_version",
+          "expires_at"
+        ],
+        "title": "Quote",
+        "type": "object"
+      },
+      "Receipt": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "title": "At",
+            "type": "integer"
+          },
+          "campus": {
+            "title": "Campus",
+            "type": "string"
+          },
+          "dishes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/LearnedDish"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dishes"
+          },
+          "eta": {
+            "title": "Eta",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "items": {
+            "title": "Items",
+            "type": "string"
+          },
+          "quote": {
+            "$ref": "#/components/schemas/Quote"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "maximum": 5.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "at",
+          "campus",
+          "eta",
+          "items",
+          "total",
+          "quote"
+        ],
+        "title": "Receipt",
+        "type": "object"
+      },
+      "Refinement": {
+        "additionalProperties": false,
+        "properties": {
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "entry": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MenuEntry"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "memory": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FoodMemory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mode": {
+            "default": "auto",
+            "enum": [
+              "auto",
+              "single",
+              "combo"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preference"
+          },
+          "previous": {
+            "$ref": "#/components/schemas/Preference"
+          },
+          "recent_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Recent Ids",
+            "type": "array"
+          },
+          "seed": {
+            "default": 0,
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "required": [
+          "campus_id",
+          "previous"
+        ],
+        "title": "Refinement",
+        "type": "object"
+      },
+      "Report": {
+        "properties": {
+          "budgets": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Budgets",
+            "type": "object"
+          },
+          "capped": {
+            "title": "Capped",
+            "type": "integer"
+          },
+          "categories": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Categories",
+            "type": "object"
+          },
+          "compliant": {
+            "title": "Compliant",
+            "type": "integer"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Counts",
+            "type": "object"
+          },
+          "daily": {
+            "items": {
+              "$ref": "#/components/schemas/Daily"
+            },
+            "title": "Daily",
+            "type": "array"
+          },
+          "decision_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Ms"
+          },
+          "funnel": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Funnel",
+            "type": "object"
+          },
+          "groups": {
+            "title": "Groups",
+            "type": "integer"
+          },
+          "mess": {
+            "title": "Mess",
+            "type": "integer"
+          },
+          "optimized": {
+            "title": "Optimized",
+            "type": "integer"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "ratings": {
+            "title": "Ratings",
+            "type": "integer"
+          },
+          "returning": {
+            "title": "Returning",
+            "type": "integer"
+          },
+          "savings": {
+            "title": "Savings",
+            "type": "integer"
+          },
+          "source": {
+            "enum": [
+              "synthetic",
+              "observed"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "stars": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stars"
+          },
+          "users": {
+            "title": "Users",
+            "type": "integer"
+          },
+          "value": {
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "source",
+          "daily",
+          "counts",
+          "funnel",
+          "categories",
+          "budgets",
+          "decision_ms",
+          "returning",
+          "users",
+          "capped",
+          "compliant",
+          "ratings",
+          "stars",
+          "groups",
+          "optimized",
+          "savings",
+          "value",
+          "orders",
+          "mess"
+        ],
+        "title": "Report",
+        "type": "object"
+      },
+      "Request": {
+        "additionalProperties": false,
+        "properties": {
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "people": {
+            "items": {
+              "$ref": "#/components/schemas/Preference"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "People",
+            "type": "array"
+          }
+        },
+        "required": [
+          "campus_id",
+          "people"
+        ],
+        "title": "Request",
+        "type": "object"
+      },
+      "Requirements": {
+        "additionalProperties": false,
+        "properties": {
+          "allergens": {
+            "items": {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 40,
+            "title": "Allergens",
+            "type": "array"
+          },
+          "budget": {
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "diet": {
+            "default": "any",
+            "enum": [
+              "any",
+              "vegetarian",
+              "non-vegetarian",
+              "vegan"
+            ],
+            "title": "Diet",
+            "type": "string"
+          },
+          "excluded_foods": {
+            "items": {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 40,
+            "title": "Excluded Foods",
+            "type": "array"
+          },
+          "hunger": {
+            "default": "",
+            "enum": [
+              "",
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Hunger",
+            "type": "string"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes"
+          },
+          "mood": {
+            "default": "",
+            "enum": [
+              "",
+              "Spicy",
+              "Comfort",
+              "Light",
+              "Sweet"
+            ],
+            "title": "Mood",
+            "type": "string"
+          },
+          "soft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SoftPreferences"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "term": {
+            "default": "",
+            "maxLength": 80,
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "budget"
+        ],
+        "title": "Requirements",
+        "type": "object"
+      },
+      "Response_Decision_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Decision"
+          },
+          "demo_data": {
+            "const": true,
+            "default": true,
+            "title": "Demo Data",
+            "type": "boolean"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "default": true,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "Response[Decision]",
+        "type": "object"
+      },
+      "Response_GroupView_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GroupView"
+          },
+          "demo_data": {
+            "const": true,
+            "default": true,
+            "title": "Demo Data",
+            "type": "boolean"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "default": true,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "Response[GroupView]",
+        "type": "object"
+      },
+      "Response_Intent_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Intent"
+          },
+          "demo_data": {
+            "const": true,
+            "default": true,
+            "title": "Demo Data",
+            "type": "boolean"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "default": true,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "Response[Intent]",
+        "type": "object"
+      },
+      "Response_Page_Listing__": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Page_Listing_"
+          },
+          "demo_data": {
+            "const": true,
+            "default": true,
+            "title": "Demo Data",
+            "type": "boolean"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "default": true,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "Response[Page[Listing]]",
+        "type": "object"
+      },
+      "Response_Page_StoreInfo__": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Page_StoreInfo_"
+          },
+          "demo_data": {
+            "const": true,
+            "default": true,
+            "title": "Demo Data",
+            "type": "boolean"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "default": true,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "Response[Page[StoreInfo]]",
+        "type": "object"
+      },
+      "Response_Quote_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Quote"
+          },
+          "demo_data": {
+            "const": true,
+            "default": true,
+            "title": "Demo Data",
+            "type": "boolean"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "default": true,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "Response[Quote]",
+        "type": "object"
+      },
+      "Response_Union_Proposal__NoneType__": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Proposal"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "demo_data": {
+            "const": true,
+            "default": true,
+            "title": "Demo Data",
+            "type": "boolean"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "default": true,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "Response[Union[Proposal, NoneType]]",
+        "type": "object"
+      },
+      "Response_dict_str__str__": {
+        "properties": {
+          "data": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Data",
+            "type": "object"
+          },
+          "demo_data": {
+            "const": true,
+            "default": true,
+            "title": "Demo Data",
+            "type": "boolean"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "default": true,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "Response[dict[str, str]]",
+        "type": "object"
+      },
+      "Response_list_Campus__": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Campus"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "demo_data": {
+            "const": true,
+            "default": true,
+            "title": "Demo Data",
+            "type": "boolean"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "default": true,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "Response[list[Campus]]",
+        "type": "object"
+      },
+      "Response_list_Match__": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Match"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "demo_data": {
+            "const": true,
+            "default": true,
+            "title": "Demo Data",
+            "type": "boolean"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "default": true,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "Response[list[Match]]",
+        "type": "object"
+      },
+      "Response_list_Meal__": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Meal"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "demo_data": {
+            "const": true,
+            "default": true,
+            "title": "Demo Data",
+            "type": "boolean"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "default": true,
+            "title": "Simulated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "Response[list[Meal]]",
+        "type": "object"
+      },
+      "Restaurant": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "default": true,
+            "title": "Active",
+            "type": "boolean"
+          },
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "cuisine": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Cuisine",
+            "type": "string"
+          },
+          "delivery_paise": {
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Delivery Paise",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "rating_tenths": {
+            "anyOf": [
+              {
+                "maximum": 50.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating Tenths"
+          },
+          "rule_id": {
+            "format": "uuid",
+            "title": "Rule Id",
+            "type": "string"
+          },
+          "synthetic": {
+            "const": true,
+            "default": true,
+            "title": "Synthetic",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "campus_id",
+          "rule_id",
+          "cuisine",
+          "delivery_paise"
+        ],
+        "title": "Restaurant",
+        "type": "object"
+      },
+      "Review": {
+        "additionalProperties": false,
+        "properties": {
+          "checkout": {
+            "default": false,
+            "title": "Checkout",
+            "type": "boolean"
+          },
+          "coupon": {
+            "maxLength": 32,
+            "pattern": "^[A-Z0-9_-]*$",
+            "title": "Coupon",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 0.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "coupon"
+        ],
+        "title": "Review",
+        "type": "object"
+      },
+      "Revision": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "exclusiveMinimum": 0.0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "title": "Revision",
+        "type": "object"
+      },
+      "Roster": {
+        "properties": {
+          "dish": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dish"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "ready": {
+            "title": "Ready",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "ready",
+          "dish"
+        ],
+        "title": "Roster",
+        "type": "object"
+      },
+      "Rule": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "platform_paise": {
+            "default": 0,
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Platform Paise",
+            "type": "integer"
+          },
+          "synthetic": {
+            "const": true,
+            "default": true,
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "tax_bps": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Tax Bps",
+            "type": "integer"
+          },
+          "version": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "tax_bps"
+        ],
+        "title": "Rule",
+        "type": "object"
+      },
+      "Save": {
+        "additionalProperties": false,
+        "properties": {
+          "decision_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Id"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/Profile"
+          },
+          "version": {
+            "minimum": 0.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "profile"
+        ],
+        "title": "Save",
+        "type": "object"
+      },
+      "Search": {
+        "additionalProperties": false,
+        "properties": {
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "entry": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MenuEntry"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "memory": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FoodMemory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mode": {
+            "default": "auto",
+            "enum": [
+              "auto",
+              "single",
+              "combo"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preference"
+          },
+          "recent_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Recent Ids",
+            "type": "array"
+          },
+          "seed": {
+            "default": 0,
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "required": [
+          "campus_id"
+        ],
+        "title": "Search",
+        "type": "object"
+      },
+      "Signal": {
+        "additionalProperties": false,
+        "properties": {
+          "budget": {
+            "anyOf": [
+              {
+                "maximum": 10000000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget"
+          },
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "category": {
+            "default": "",
+            "maxLength": 60,
+            "title": "Category",
+            "type": "string"
+          },
+          "decision_id": {
+            "format": "uuid",
+            "title": "Decision Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "recommendation_requested",
+              "recommendation_viewed"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "campus_id",
+          "decision_id"
+        ],
+        "title": "Signal",
+        "type": "object"
+      },
+      "SoftPreferences": {
+        "additionalProperties": false,
+        "properties": {
+          "cuisines": {
+            "items": {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Cuisines",
+            "type": "array"
+          },
+          "foods": {
+            "items": {
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Foods",
+            "type": "array"
+          },
+          "hunger": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hunger"
+          },
+          "meal_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "breakfast",
+                  "lunch",
+                  "dinner",
+                  "snack",
+                  "dessert"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meal Type"
+          },
+          "nutrition": {
+            "items": {
+              "enum": [
+                "high_protein",
+                "low_calorie",
+                "low_carb",
+                "low_fat",
+                "high_fibre",
+                "low_sugar",
+                "low_sodium",
+                "healthy"
+              ],
+              "type": "string"
+            },
+            "title": "Nutrition",
+            "type": "array"
+          },
+          "tastes": {
+            "items": {
+              "enum": [
+                "spicy",
+                "mild",
+                "sweet",
+                "tangy",
+                "salty",
+                "savoury",
+                "smoky",
+                "creamy",
+                "sour",
+                "comfort",
+                "light"
+              ],
+              "type": "string"
+            },
+            "title": "Tastes",
+            "type": "array"
+          }
+        },
+        "title": "SoftPreferences",
+        "type": "object"
+      },
+      "Start": {
+        "additionalProperties": false,
+        "properties": {
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 32,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "campus_id",
+          "name"
+        ],
+        "title": "Start",
+        "type": "object"
+      },
+      "State": {
+        "additionalProperties": false,
+        "properties": {
+          "analyst_campuses": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Analyst Campuses",
+            "type": "array"
+          },
+          "binding": {
+            "format": "uuid",
+            "title": "Binding",
+            "type": "string"
+          },
+          "guest": {
+            "title": "Guest",
+            "type": "boolean"
+          },
+          "orders": {
+            "items": {
+              "$ref": "#/components/schemas/Receipt"
+            },
+            "title": "Orders",
+            "type": "array"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/Profile"
+          },
+          "reporting_id": {
+            "format": "uuid",
+            "title": "Reporting Id",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 0.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "profile",
+          "orders",
+          "binding",
+          "guest",
+          "reporting_id",
+          "analyst_campuses"
+        ],
+        "title": "State",
+        "type": "object"
+      },
+      "Status": {
+        "properties": {
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "Status",
+        "type": "object"
+      },
+      "StoreInfo": {
+        "properties": {
+          "coupons": {
+            "items": {
+              "$ref": "#/components/schemas/Coupon"
+            },
+            "title": "Coupons",
+            "type": "array"
+          },
+          "pricing": {
+            "$ref": "#/components/schemas/Rule"
+          },
+          "restaurant": {
+            "$ref": "#/components/schemas/Restaurant"
+          }
+        },
+        "required": [
+          "restaurant",
+          "pricing",
+          "coupons"
+        ],
+        "title": "StoreInfo",
+        "type": "object"
+      },
+      "Submission": {
+        "additionalProperties": false,
+        "properties": {
+          "preferences": {
+            "$ref": "#/components/schemas/Requirements"
+          },
+          "revision": {
+            "exclusiveMinimum": 0.0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "revision",
+          "preferences"
+        ],
+        "title": "Submission",
+        "type": "object"
+      },
+      "Summary": {
+        "properties": {
+          "combined": {
+            "title": "Combined",
+            "type": "integer"
+          },
+          "delivery": {
+            "title": "Delivery",
+            "type": "integer"
+          },
+          "eta_minutes": {
+            "title": "Eta Minutes",
+            "type": "integer"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "lowest": {
+            "title": "Lowest",
+            "type": "integer"
+          },
+          "own": {
+            "$ref": "#/components/schemas/Portion"
+          },
+          "restaurant": {
+            "title": "Restaurant",
+            "type": "string"
+          },
+          "savings": {
+            "title": "Savings",
+            "type": "integer"
+          },
+          "separate": {
+            "title": "Separate",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "restaurant",
+          "lowest",
+          "combined",
+          "savings",
+          "separate",
+          "total",
+          "delivery",
+          "eta_minutes",
+          "expires_at",
+          "own"
+        ],
+        "title": "Summary",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "Vote": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "vote": {
+            "enum": [
+              -1,
+              1
+            ],
+            "title": "Vote",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "vote",
+          "name"
+        ],
+        "title": "Vote",
+        "type": "object"
+      },
+      "Window": {
+        "additionalProperties": false,
+        "properties": {
+          "campus_id": {
+            "format": "uuid",
+            "title": "Campus Id",
+            "type": "string"
+          },
+          "end_minute": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1440.0,
+            "title": "End Minute",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "meal": {
+            "enum": [
+              "breakfast",
+              "lunch",
+              "dinner"
+            ],
+            "title": "Meal",
+            "type": "string"
+          },
+          "start_minute": {
+            "exclusiveMaximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Start Minute",
+            "type": "integer"
+          },
+          "synthetic": {
+            "const": true,
+            "default": true,
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "weekday": {
+            "maximum": 7.0,
+            "minimum": 1.0,
+            "title": "Weekday",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "campus_id",
+          "weekday",
+          "meal",
+          "start_minute",
+          "end_minute"
+        ],
+        "title": "Window",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "WhatToEat",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1/account/analytics": {
+      "post": {
+        "operationId": "report_v1_account_analytics_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Session",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "X-Session",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Query"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Report",
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/v1/account/checkout": {
+      "post": {
+        "operationId": "checkout_v1_account_checkout_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Session",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "X-Session",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Checkout"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Confirmation"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Checkout",
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/v1/account/demo": {
+      "post": {
+        "operationId": "demo_v1_account_demo_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Access"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Demo",
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/v1/account/event": {
+      "post": {
+        "operationId": "signal_v1_account_event_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Session",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "X-Session",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Signal"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Signal",
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/v1/account/feedback": {
+      "post": {
+        "operationId": "feedback_v1_account_feedback_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Session",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "X-Session",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Feedback"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Feedback",
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/v1/account/login": {
+      "post": {
+        "operationId": "login_v1_account_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Access"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Login",
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/v1/account/logout": {
+      "post": {
+        "operationId": "logout_v1_account_logout_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Logout",
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/v1/account/me": {
+      "get": {
+        "operationId": "me_v1_account_me_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Me",
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/v1/account/quote": {
+      "post": {
+        "operationId": "review_v1_account_quote_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Session",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "X-Session",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quote"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review",
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/v1/account/register": {
+      "post": {
+        "operationId": "register_v1_account_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Access"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Register",
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/v1/account/save": {
+      "post": {
+        "operationId": "save_v1_account_save_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Session",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "X-Session",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Save"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save",
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/v1/campuses": {
+      "get": {
+        "operationId": "campuses_v1_campuses_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_list_Campus__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Campuses",
+        "tags": [
+          "Synthetic catalogue"
+        ]
+      }
+    },
+    "/v1/demo/matches": {
+      "post": {
+        "operationId": "matches_v1_demo_matches_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_list_Match__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Matches",
+        "tags": [
+          "Demo previews"
+        ]
+      }
+    },
+    "/v1/demo/quote": {
+      "post": {
+        "operationId": "basket_v1_demo_quote_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Cart"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_Quote_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Basket",
+        "tags": [
+          "Demo previews"
+        ]
+      }
+    },
+    "/v1/foods": {
+      "get": {
+        "operationId": "foods_v1_foods_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "campus_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Campus Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cuisine",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 60,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cuisine"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 10000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "restaurant_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Restaurant Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "diet",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "vegan",
+                    "vegetarian",
+                    "non-vegetarian"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Diet"
+            }
+          },
+          {
+            "in": "query",
+            "name": "taste",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "mild",
+                    "tangy",
+                    "spicy",
+                    "sweet",
+                    "savoury",
+                    "smoky",
+                    "creamy"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Taste"
+            }
+          },
+          {
+            "in": "query",
+            "name": "budget_paise",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 10000000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Budget Paise"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_minutes",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 180,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Minutes"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_Page_Listing__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Foods",
+        "tags": [
+          "Synthetic catalogue"
+        ]
+      }
+    },
+    "/v1/groups": {
+      "post": {
+        "operationId": "start_v1_groups_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Start"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_GroupView_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start",
+        "tags": [
+          "Group meals"
+        ]
+      }
+    },
+    "/v1/groups/join": {
+      "post": {
+        "operationId": "join_v1_groups_join_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Join"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_GroupView_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Join",
+        "tags": [
+          "Group meals"
+        ]
+      }
+    },
+    "/v1/groups/preview": {
+      "post": {
+        "operationId": "preview_v1_groups_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Preview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_Union_Proposal__NoneType__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview",
+        "tags": [
+          "Group meals"
+        ]
+      }
+    },
+    "/v1/groups/{group_id}": {
+      "get": {
+        "operationId": "read_v1_groups__group_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_GroupView_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read",
+        "tags": [
+          "Group meals"
+        ]
+      }
+    },
+    "/v1/groups/{group_id}/consensus": {
+      "get": {
+        "operationId": "read_v1_groups__group_id__consensus_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_GroupView_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read",
+        "tags": [
+          "Group meals"
+        ]
+      },
+      "post": {
+        "operationId": "consensus_v1_groups__group_id__consensus_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_GroupView_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Consensus",
+        "tags": [
+          "Group meals"
+        ]
+      }
+    },
+    "/v1/groups/{group_id}/preferences": {
+      "put": {
+        "operationId": "confirm_v1_groups__group_id__preferences_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submission"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_GroupView_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Confirm",
+        "tags": [
+          "Group meals"
+        ]
+      }
+    },
+    "/v1/health/live": {
+      "get": {
+        "operationId": "live_v1_health_live_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Live",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/v1/health/ready": {
+      "get": {
+        "operationId": "ready_v1_health_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_dict_str__str__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Ready",
+        "tags": [
+          "Synthetic catalogue"
+        ]
+      }
+    },
+    "/v1/intent": {
+      "post": {
+        "operationId": "intent_v1_intent_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_Intent_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Intent",
+        "tags": [
+          "Food intent"
+        ]
+      }
+    },
+    "/v1/mess/menu": {
+      "get": {
+        "operationId": "menu_v1_mess_menu_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "campus_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Campus Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "weekday",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 7,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Weekday"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_list_Meal__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Menu",
+        "tags": [
+          "Synthetic catalogue"
+        ]
+      }
+    },
+    "/v1/recommendations": {
+      "post": {
+        "operationId": "recommendations_v1_recommendations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Search"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_Decision_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recommendations",
+        "tags": [
+          "Meal recommendations"
+        ]
+      }
+    },
+    "/v1/recommendations/mess": {
+      "post": {
+        "operationId": "compare_mess_v1_recommendations_mess_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_Decision_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare Mess",
+        "tags": [
+          "Meal recommendations"
+        ]
+      }
+    },
+    "/v1/recommendations/optimize": {
+      "post": {
+        "operationId": "optimize_v1_recommendations_optimize_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Search"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_Decision_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Optimize",
+        "tags": [
+          "Meal recommendations"
+        ]
+      }
+    },
+    "/v1/recommendations/refine": {
+      "post": {
+        "operationId": "refine_v1_recommendations_refine_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Refinement"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_Decision_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Refine",
+        "tags": [
+          "Meal recommendations"
+        ]
+      }
+    },
+    "/v1/recommendations/surprise": {
+      "post": {
+        "operationId": "surprise_me_v1_recommendations_surprise_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Search"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_Decision_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Surprise Me",
+        "tags": [
+          "Meal recommendations"
+        ]
+      }
+    },
+    "/v1/restaurants": {
+      "get": {
+        "operationId": "restaurants_v1_restaurants_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "campus_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Campus Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cuisine",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 60,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cuisine"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 10000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response_Page_StoreInfo__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Restaurants",
+        "tags": [
+          "Synthetic catalogue"
+        ]
+      }
+    }
+  }
+}

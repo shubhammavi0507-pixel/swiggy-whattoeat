@@ -1,0 +1,25 @@
+name: Foundation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: pnpm/action-setup@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.9"
+      - run: pnpm install --frozen-lockfile
+      - run: uv sync --project apps/api --locked
+      - run: pnpm contracts && git diff --exit-code -- packages/contracts
+      - run: pnpm lint && pnpm format:check && pnpm typecheck && pnpm test
+      - run: sh scripts/test-db.sh
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e
