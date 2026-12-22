@@ -11,7 +11,8 @@ from pydantic import SecretStr
 
 from .models import Extraction
 
-HTTP_TIMEOUT = 20.0
+DEFAULT_MODEL = "gemini-3.1-flash-lite"
+HTTP_TIMEOUT = 45.0
 
 
 class Provider(Protocol):
@@ -46,6 +47,7 @@ class Gemini:
         self.key = key
         if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}", model):
             raise ValueError("Invalid Gemini model")
+        self.model = model
         self.url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         self.transport = transport
         self.resume_at = 0.0
@@ -58,6 +60,11 @@ class Gemini:
             "contents": [{"role": "user", "parts": [{"text": text}]}],
             "generationConfig": {
                 "temperature": 0,
+                **(
+                    {"thinkingConfig": {"thinkingLevel": "MINIMAL"}}
+                    if self.model == "gemini-3.1-flash-lite"
+                    else {}
+                ),
                 "responseMimeType": "application/json",
                 "responseJsonSchema": Extraction.model_json_schema(),
             },
@@ -84,7 +91,14 @@ class Gemini:
             candidate = response.json()["candidates"][0]
             if candidate["finishReason"] != "STOP":
                 raise ValueError("Incomplete generation")
-            payload = candidate["content"]["parts"][0]["text"]
+            parts = candidate["content"]["parts"]
+            if not isinstance(parts, list):
+                raise TypeError("Invalid parts")
+            payload = "".join(
+                part["text"]
+                for part in parts
+                if isinstance(part, dict) and not part.get("thought")
+            )
             if not isinstance(payload, str) or len(payload) > 12000:
                 raise ValueError("Invalid payload")
             return Extraction.model_validate_json(payload)
@@ -100,6 +114,6 @@ def configured_provider() -> Provider | None:
     if not key:
         return None
     try:
-        return Gemini(SecretStr(key), os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
+        return Gemini(SecretStr(key), os.getenv("GEMINI_MODEL", DEFAULT_MODEL))
     except ValueError:
         return None

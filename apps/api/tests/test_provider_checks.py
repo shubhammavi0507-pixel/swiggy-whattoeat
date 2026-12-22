@@ -1,6 +1,7 @@
 """Exercise staging checks without sending data or using provider credentials."""
 
 import asyncio
+import getpass
 
 import check_providers
 import httpx
@@ -62,3 +63,18 @@ def test_diagnostic_reports_only_status(monkeypatch: pytest.MonkeyPatch) -> None
     with pytest.raises(SystemExit, match="HTTP 403") as error:
         asyncio.run(check_providers.gemini())
     assert "private response" not in str(error.value)
+
+
+def test_interactive_check_isolates_settings(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import os
+
+    monkeypatch.setenv("GEMINI_MODEL", "old")
+    monkeypatch.setenv("INTENT_PROVIDER", "local")
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setattr(getpass, "getpass", lambda _: "temporary-test-value")
+    check_providers.prompt_key()
+    assert os.environ["GEMINI_MODEL"] == "gemini-3.1-flash-lite"
+    assert os.environ["INTENT_PROVIDER"] == "gemini"
+    assert "temporary-test-value" not in capsys.readouterr().out

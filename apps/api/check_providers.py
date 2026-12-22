@@ -1,15 +1,22 @@
 """Opt-in staging smoke checks. Never print credentials, responses or exceptions."""
 
 import asyncio
+import getpass
 import os
 import sys
+import warnings
 from time import monotonic
 
 import httpx
 from app.accounts.auth import api_key, provider
 from app.catalogue.store import Unavailable, catalogue
 from app.intent.models import Extraction
-from app.intent.provider import HTTP_TIMEOUT, Provider, configured_provider
+from app.intent.provider import (
+    DEFAULT_MODEL,
+    HTTP_TIMEOUT,
+    Provider,
+    configured_provider,
+)
 from app.intent.provider import Unavailable as GeminiError
 from app.intent.service import APP_TIMEOUT, extract_intent
 from fastapi import HTTPException
@@ -72,9 +79,27 @@ def supabase() -> None:
     print("Email Auth settings and restricted catalogue read verified")
 
 
+def prompt_key() -> None:
+    # Refuse getpass fallback if the terminal cannot disable echo.
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", getpass.GetPassWarning)
+        try:
+            key = getpass.getpass("Gemini API key (hidden): ").strip()
+        except (getpass.GetPassWarning, EOFError):
+            raise SystemExit("Run this check in an interactive terminal.") from None
+    if not key or any(char.isspace() for char in key) or "=" in key:
+        raise SystemExit("Enter only the API key.")
+    os.environ.update(
+        INTENT_PROVIDER="gemini", GEMINI_MODEL=DEFAULT_MODEL, GEMINI_API_KEY=key
+    )
+    print(f"Testing {DEFAULT_MODEL} with a temporary key. No files changed.")
+
+
 if __name__ == "__main__":
     try:
-        if sys.argv[1:] == ["gemini"]:
+        if sys.argv[1:] in (["gemini"], ["gemini", "--prompt-key"]):
+            if "--prompt-key" in sys.argv:
+                prompt_key()
             asyncio.run(gemini())
         elif sys.argv[1:] == ["supabase"]:
             supabase()

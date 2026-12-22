@@ -371,3 +371,40 @@ def test_gemini_accepts_response_after_two_seconds() -> None:
     result = asyncio.run(extract_intent("veg under ₹100", model))
     assert result.source == "gemini"
     assert result.hard_constraints.budget_paise == 9999
+
+
+def test_gemini_uses_only_final_json_parts() -> None:
+    response = httpx.Response(
+        200,
+        json={
+            "candidates": [
+                {
+                    "finishReason": "STOP",
+                    "content": {
+                        "parts": [
+                            {"thought": True, "text": "ignore this"},
+                            {"text": '{"facts":['},
+                            {"text": '{"field":"diet","span":"veg"}]}'},
+                        ]
+                    },
+                }
+            ]
+        },
+    )
+    result = asyncio.run(extract_intent("veg", gemini(response, [])))
+    assert result.source == "gemini"
+    assert result.hard_constraints.diet == "vegetarian"
+
+
+@pytest.mark.parametrize("model", ["gemini-3.1-flash-lite", "other-model"])
+def test_low_latency_setting_only_for_flash_lite(model: str) -> None:
+    def handle(request: httpx.Request) -> httpx.Response:
+        config = json.loads(request.content)["generationConfig"]
+        if model == "gemini-3.1-flash-lite":
+            assert config["thinkingConfig"] == {"thinkingLevel": "MINIMAL"}
+        else:
+            assert "thinkingConfig" not in config
+        return answer('{"facts":[{"field":"diet","span":"veg"}]}')
+
+    client = Gemini(SecretStr("fixture"), model, httpx.MockTransport(handle))
+    assert asyncio.run(extract_intent("veg", client)).source == "gemini"

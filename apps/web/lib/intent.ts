@@ -10,7 +10,7 @@ export async function extract(
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text }),
-    signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
+    signal: AbortSignal.any([signal, AbortSignal.timeout(21000)]),
   });
   if (!response.ok) throw Error("Intent unavailable");
   return (await response.json()).data;

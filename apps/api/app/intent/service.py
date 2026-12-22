@@ -90,8 +90,8 @@ def grounded(local: Intent, extraction: Extraction, text: str) -> Intent:
     )
 
 
-# Leave headroom for local ranking and the eight-second web proxy.
-APP_TIMEOUT = 6.0
+# Leave headroom for local ranking and the 18-second intent proxy.
+APP_TIMEOUT = 15.0
 
 
 async def extract_intent(

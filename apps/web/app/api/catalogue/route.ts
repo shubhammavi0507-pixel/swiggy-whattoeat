@@ -13,7 +13,7 @@ async function upstream<T>(path: string, body?: string): Promise<T> {
     headers: { "Content-Type": "application/json" },
     redirect: "error",
     cache: "no-store",
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(path === "intent" ? 18000 : 8000),
   });
   if (!response.ok)
     throw new Error(response.status === 422 ? "invalid" : "unavailable");

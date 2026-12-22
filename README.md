@@ -43,7 +43,7 @@ curl -fsS http://127.0.0.1:8000/v1/intent -H 'Content-Type: application/json' \
   -d '{"text":"Mere paas 100 rupaye hain, spicy veg khana chahiye."}'
 ```
 
-For optional Gemini extraction, supply `GEMINI_API_KEY` from your secret manager to the API shell only. Start it with `INTENT_PROVIDER=gemini GEMINI_MODEL=gemini-2.5-flash pnpm api`. Run `pnpm web` in a separate shell without that secret. Restart FastAPI to change providers. Never use a public environment variable or commit a key. The API can send redacted request text to Google when enabled. Use synthetic prompts and keep personal details out of requests. Leave the provider local on public demos until access and quota controls are deployed.
+For optional Gemini extraction, supply `GEMINI_API_KEY` from your secret manager to the API shell only. Start it with `INTENT_PROVIDER=gemini GEMINI_MODEL=gemini-3.1-flash-lite pnpm api`. Run `pnpm web` in a separate shell without that secret. Restart FastAPI to change providers. Never use a public environment variable or commit a key. The API can send redacted request text to Google when enabled. Use synthetic prompts and keep personal details out of requests. Leave the provider local on public demos until access and quota controls are deployed.
 
 See [intent behavior](docs/AI_ENGINE.md) and [API fields](docs/API_SPEC.md). Run `uv run --project apps/api pytest apps/api/tests/test_intent.py` for offline parser and transport tests.
 
@@ -188,3 +188,5 @@ WTE_BROWSER=webkit pnpm e2e
 ```
 
 The prototype uses generated illustrations and fictional catalogue data. Nutrition is illustrative. Allergy coverage is incomplete. Hosted sessions require reauthentication after expiry. SQLite needs durable single-host storage. Live provider checks, physical devices, Safari and production deployment remain unverified. See the [audit](docs/ENGINEERING_AUDIT.md) and [release checklist](docs/ROADMAP.md).
+
+To isolate a malformed environment file, run `apps/api/.venv/bin/python apps/api/check_providers.py gemini --prompt-key` in an interactive terminal. Paste only the new key at the hidden prompt. This runs the application's structured extraction checks with gemini-3.1-flash-lite for this process only. It does not save the key or change the running server. If successful, set that exact model and key on separate assignment lines in the private API file and restart FastAPI. Revoke any key printed by a malformed file warning.
