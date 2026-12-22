@@ -21,6 +21,15 @@ import {
 } from "@/lib/student";
 import { interpret, extract, members, type Intent } from "@/lib/intent";
 
+const fallbackMessages = {
+  timeout: "Gemini timed out",
+  unavailable: "Gemini unavailable",
+  invalid_response: "Gemini response failed validation",
+  rate_limited: "Gemini rate limit reached",
+  unconfigured: "Gemini settings missing or invalid",
+  unsafe_input: "Request needs rephrasing",
+};
+
 type ResultProps = { people: Pref[]; pick?: number; previous?: Pref };
 function Results(props: ResultProps) {
   const [decisionId] = useState(() => crypto.randomUUID());
@@ -36,7 +45,7 @@ function Results(props: ResultProps) {
           ? "refine"
           : "recommendations";
   return (
-    <div className="stack">
+    <div id="meal-results" tabIndex={-1} className="stack scroll-mt-4">
       {props.people.length === 1 && (
         <div className="flex gap-2 flex-wrap items-center">
           {(["auto", "single", "combo"] as const).map((value) => (
@@ -258,7 +267,7 @@ function MealList({
   const visible = matches;
   return (
     <div className="stack">
-      {note}
+      {decision?.mess?.status === "mess" && note}
       <p aria-live="polite" className="font-bold">
         {pick !== undefined
           ? "Your surprise pick"
@@ -288,6 +297,7 @@ function MealList({
       >
         {recent.length ? "Reset variety" : "Favor different dishes"}
       </button>
+      {decision?.mess?.status !== "mess" && note}
     </div>
   );
 }
@@ -429,6 +439,14 @@ export function Assistant() {
                   </button>
                 ),
             )}
+            {prompt && typeof parsed !== "string" && !needsScope && (
+              <a
+                className="action px-4 rounded-full bg-orange-100"
+                href="#meal-results"
+              >
+                View meal results ↓
+              </a>
+            )}
             {prompt && (
               <button
                 className="action"
@@ -465,7 +483,7 @@ export function Assistant() {
           {intent?.source === "gemini"
             ? "Gemini + local checks"
             : intent?.fallback_reason
-              ? "Local fallback"
+              ? "Local fallback · " + fallbackMessages[intent.fallback_reason]
               : "Local rules"}{" "}
           · Allergy safety is unknown. Meal type and unsupported nutrition goals
           are shown for reference.

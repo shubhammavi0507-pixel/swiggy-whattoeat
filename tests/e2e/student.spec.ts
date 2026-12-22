@@ -175,3 +175,21 @@ test("refine, surprise and add an optimized combo at the quoted total", async ({
   await page.getByRole("link", { name: "Cart, 2 items" }).click();
   await expect(page.getByText(price, { exact: true }).first()).toBeVisible();
 });
+
+test("spicy request links to meals when Gemini times out", async ({ page }) => {
+  await page.goto("/assistant");
+  await page.route("**/api/catalogue?action=intent", async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    body.data.fallback_reason = "timeout";
+    await route.fulfill({ response, json: body });
+  });
+  const field = page.getByLabel("Ask the food assistant");
+  await field.fill("suggest something spicy");
+  await field.press("Enter");
+  await expect(page.getByText(/Gemini timed out/)).toBeVisible();
+  await page.getByRole("link", { name: /View meal results/ }).click();
+  const meals = page.locator("#meal-results article");
+  await expect(meals).toHaveCount(3);
+  await expect(meals.first()).toBeInViewport();
+});

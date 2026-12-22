@@ -87,3 +87,5 @@ Gate — all ten criteria have evidence, no unresolved safety or authorization f
 - [x] Add opt-in provider checks, Firefox and WebKit selection, and the supported Starlette test transport.
 - [ ] Verify live Gemini responses, hosted role isolation, login and persistence in authorized staging.
 - [ ] Run Firefox and WebKit on a runner with Playwright browser downloads and complete physical-device checks.
+
+- [x] Link assistant prompts to meal results, prioritize matches over incompatible mess entries and explain local fallback. Verified the spicy request at three Chromium viewport sizes.
