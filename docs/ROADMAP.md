@@ -75,7 +75,8 @@ Gate — demo passes with providers disabled. Require separate credentialed smok
 - [x] Run the automated [test plan](TEST_PLAN.md), production build, accessibility scan and mobile checks. See the [engineering audit](ENGINEERING_AUDIT.md).
 - [ ] Validate assistive technology and additional browser engines on real devices.
 - [x] Check fixture redaction, client build markers, disposable database rollback/reapply and repeatable seed.
-- [ ] Verify installation and CI from a clean checkout containing the complete project.
+- [x] Verify locked installation and production build from a clean checkout.
+- [ ] Verify hosted CI on GitHub.
 - [ ] Prepare a short demo script covering solo, mess, group and analyst journeys. Document known limits and rollback.
 
 Gate — all ten criteria have evidence, no unresolved safety or authorization failures, and every simulated surface is labelled.

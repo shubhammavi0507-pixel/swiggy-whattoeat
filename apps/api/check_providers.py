@@ -5,11 +5,11 @@ import os
 import sys
 
 import httpx
-
 from app.accounts.auth import api_key, provider
-from app.catalogue.store import catalogue
+from app.catalogue.store import Unavailable, catalogue
 from app.intent.provider import configured_provider
 from app.intent.service import extract_intent
+from fastapi import HTTPException
 
 
 async def gemini() -> None:
@@ -53,7 +53,14 @@ if __name__ == "__main__":
             supabase()
         else:
             raise SystemExit("Choose gemini or supabase")
-    except Exception:
+    except (
+        Unavailable,
+        HTTPException,
+        httpx.HTTPError,
+        ValueError,
+        KeyError,
+        TypeError,
+    ):
         raise SystemExit(
             "Provider check failed. Verify settings and connectivity."
         ) from None

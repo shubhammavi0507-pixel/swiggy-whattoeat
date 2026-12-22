@@ -1,0 +1,52 @@
+"""Exercise staging checks without sending data or using provider credentials."""
+
+import asyncio
+
+import check_providers
+import httpx
+import pytest
+from app.catalogue.fixtures import fixtures
+from app.intent.models import Evidence, Extraction
+
+
+class EvidenceProvider:
+    async def extract(self, text: str) -> Extraction:
+        return Extraction(facts=[Evidence(field="budget", span=text)])
+
+
+def test_three_languages_and_no_silent_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(check_providers, "configured_provider", EvidenceProvider)
+    asyncio.run(check_providers.gemini())
+
+    class Offline:
+        async def extract(self, text: str) -> Extraction:
+            raise httpx.ReadTimeout("offline")
+
+    monkeypatch.setattr(check_providers, "configured_provider", Offline)
+    with pytest.raises(SystemExit, match="timeout"):
+        asyncio.run(check_providers.gemini())
+
+
+def test_staging_requires_hosted_data_and_email(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(check_providers, "provider", lambda: "https://example.invalid")
+    monkeypatch.setattr(check_providers, "api_key", lambda: "")
+    monkeypatch.setattr(check_providers, "catalogue", fixtures)
+    monkeypatch.setenv("CATALOGUE_PROVIDER", "fixture")
+    with pytest.raises(SystemExit, match="postgres"):
+        check_providers.supabase()
+    monkeypatch.setenv("CATALOGUE_PROVIDER", "postgres")
+    enabled = False
+
+    def settings(url: str, **kwargs: object) -> httpx.Response:
+        assert url == "https://example.invalid/auth/v1/settings"
+        return httpx.Response(200, json={"external": {"email": enabled}})
+
+    monkeypatch.setattr(httpx, "get", settings)
+    with pytest.raises(SystemExit, match="email"):
+        check_providers.supabase()
+    enabled = True
+    check_providers.supabase()

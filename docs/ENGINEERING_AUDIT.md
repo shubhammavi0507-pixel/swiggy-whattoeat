@@ -1,6 +1,6 @@
 # Engineering audit · 22 December 2026
 
-**Ready for a local synthetic demo. Public release remains blocked.** The workspace contains the application, but Git tracks only LICENSE. The results below apply to this workspace. No live payment, delivery or production provider operation was performed.
+**Ready for a local synthetic demo. Public release remains blocked.** The initial audit found only LICENSE tracked. The release follow-up versioned the application and verified a frozen install and production build from a clean local clone. No live payment, delivery or production provider operation was performed.
 
 ## Verification
 
@@ -17,7 +17,7 @@ Node 24.22.3, Python 3.12.14, PostgreSQL 17 and Chromium 156 on Linux. The revie
 | `pnpm build` | Production build compiled and generated 21 static pages |
 | `docker compose config --quiet` and shell syntax checks | Passed |
 
-Total of 212 passing executions across the suites, counting each browser project separately. No remaining test failures. Starlette warns that the current TestClient httpx integration is deprecated. No failing tests were removed.
+Total of 212 passing executions across the suites, counting each browser project separately. No remaining test failures. The original Starlette TestClient warning was resolved during release follow-up with a development-only httpx2 dependency. Production provider clients still use httpx. No failing tests were removed.
 
 ## Findings and changes
 
@@ -34,10 +34,16 @@ Four regression cases initially failed for modified checkout data, egg exclusion
 
 - [x] Exercise credential-free demo journeys, simulated checkout, feedback, analytics and group flow.
 - [x] Exercise configured Gemini and Supabase paths with mocked HTTP and inert keys. Verify PostgreSQL permissions, rollback and reseeding locally.
-- [ ] Review and version the intended application, lockfiles, migrations, tests and CI with secrets excluded. Verify frozen installation and full CI in a fresh checkout.
+- [x] Review and version the intended application, lockfiles, migrations, tests and CI with secrets excluded. Verify frozen installation and build in a fresh checkout.
+- [ ] Confirm the remote GitHub Actions result.
 - [ ] Run authorized staging checks with real Gemini and Supabase credentials, including email confirmation, session expiry and revocation, rate limits and fallback. Live credentials were unavailable. Check hosted RLS with real identities.
 - [ ] Require HTTPS, configure WEB_ORIGIN, restrict API access and set demo abuse limits and provider quotas.
 - [ ] Protect and back up the single-host SQLite account and event stores, or migrate before scaling out. Test restoration and define retention for preferences and analytics.
 - [ ] Check keyboard and screen-reader journeys on physical devices and additional browser engines. Exercise load, monitoring, rollback and dependency upgrades including TestClient.
 
 See the [test plan](TEST_PLAN.md) for repeatable coverage and the [roadmap](ROADMAP.md) for release sequencing.
+
+
+## Release follow-up
+
+The original 212 executions above predate two additional provider smoke-check tests. The new tests use controlled responses to verify that the Gemini smoke check rejects fallback and that the Supabase smoke check rejects fixture mode and disabled email login. See the [configuration instructions](../README.md#architecture-and-release-configuration) before running against a real project. No staging credentials were found. Playwright Firefox and WebKit downloads returned HTTP 403 in the audit environment. Test discovery worked for both engines.
