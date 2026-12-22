@@ -92,3 +92,8 @@ Gate — all ten criteria have evidence, no unresolved safety or authorization f
 - [x] Allow slower Gemini responses and report latency and safe HTTP diagnostics in the provider check.
 - [x] Add isolated Gemini key prompt, handle multipart responses, and align assistant timeout limits.
 - [x] Bound Gemini 503 retries and verify local budget and diet enforcement during provider cooldown.
+
+## Public demo deployment
+
+- [x] Build the guest-only Docker image and check health, simulated HTTPS origin, password blocking, catalogue, imagery and mobile simulated checkout locally.
+- [ ] Verify the current free always-on allowance, deploy the root image to Northflank and check the public HTTPS URL after inactivity.

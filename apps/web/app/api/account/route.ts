@@ -4,9 +4,18 @@ const access = ["demo", "register", "login"];
 async function bridge(req: NextRequest) {
   const read = req.method === "GET";
   const action = read ? "me" : (req.nextUrl.searchParams.get("action") ?? "");
+  if (
+    process.env.NEXT_PUBLIC_GUEST_DEMO === "1" &&
+    (action === "login" || action === "register")
+  )
+    return new Response(null, { status: 403 });
   const origin =
     process.env.WEB_ORIGIN ||
-    req.nextUrl.protocol + "//" + req.headers.get("host");
+    (process.env.NEXT_PUBLIC_GUEST_DEMO === "1"
+      ? "https:"
+      : req.nextUrl.protocol) +
+      "//" +
+      req.headers.get("host");
   if (
     req.headers.get("X-WTE") !== "1" ||
     (!read &&

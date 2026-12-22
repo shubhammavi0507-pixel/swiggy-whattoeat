@@ -190,3 +190,22 @@ WTE_BROWSER=webkit pnpm e2e
 The prototype uses generated illustrations and fictional catalogue data. Nutrition is illustrative. Allergy coverage is incomplete. Hosted sessions require reauthentication after expiry. SQLite needs durable single-host storage. Live provider checks, physical devices, Safari and production deployment remain unverified. See the [audit](docs/ENGINEERING_AUDIT.md) and [release checklist](docs/ROADMAP.md).
 
 To isolate a malformed environment file, run `apps/api/.venv/bin/python apps/api/check_providers.py gemini --prompt-key` in an interactive terminal. Paste only the new key at the hidden prompt. This runs the application's structured extraction checks with gemini-3.1-flash-lite for this process only. It does not save the key or change the running server. If successful, set that exact model and key on separate assignment lines in the private API file and restart FastAPI. Revoke any key printed by a malformed file warning.
+
+## Public hackathon demo on Northflank
+
+Use the root `Dockerfile` for a single guest-only web service. The separate `apps/api/Dockerfile` runs only FastAPI. The root image serves Next.js on port 3000, proxies to FastAPI on loopback, and uses synthetic data, local intent extraction and simulated checkout. No secrets or database provisioning are needed.
+
+1. In Northflank, select Sandbox only if the dashboard confirms a zero-cost, continuously running service. Stop if it requires a paid plan. No uptime guarantee is assumed.
+2. Create a project, then a combined build and deployment service. Connect only `shubhammavi0507-pixel/swiggy-whattoeat`, branch `main`. Use the repository root as build context and `Dockerfile` as the Dockerfile. Leave the start command unchanged.
+3. Set one running instance without autosleep or scale-to-zero. Publish HTTP port 3000 with HTTPS at the edge. Set the HTTP readiness path to `/api/health`. Keep 8100 private. Do not upload either local environment file.
+4. Open the generated HTTPS address. If the proxy rewrites the Host header, set WEB_ORIGIN to the exact public HTTPS origin without a trailing slash and redeploy. Select Try a private demo, search for veg dosa under ₹150 and complete a simulated checkout.
+
+Guest state is temporary. Redeployment or container replacement can erase receipts and sessions. Use fictional inputs. The image deliberately disables password sign-in, registration and hosted providers. Keep this limited to demo use. For durable accounts, configure private storage and abuse controls before enabling registration.
+
+To test locally with Docker from the repository root:
+
+```sh
+docker build -t wte-demo .
+sh scripts/test-demo.sh
+docker run --rm -p 127.0.0.1:3000:3000 -e WEB_ORIGIN=http://localhost:3000 wte-demo
+```

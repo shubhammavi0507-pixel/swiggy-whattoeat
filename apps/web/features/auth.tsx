@@ -34,6 +34,28 @@ export function Login({ demo }: { demo: boolean }) {
       busy(false);
     }
   }
+  if (process.env.NEXT_PUBLIC_GUEST_DEMO === "1") {
+    return (
+      <main className="wrap py-10 md:py-20">
+        <div className="max-w-md mx-auto stack panel">
+          <p className="demo">WhatToEat · Campus demo</p>
+          <h1>What’s for lunch?</h1>
+          <p>
+            Try a private guest session with synthetic menus and simulated
+            orders. No payment or email needed.
+          </p>
+          <p className="muted">
+            Use fictional details. Your demo data can reset when the server
+            restarts.
+          </p>
+          {error && <p role="alert">{error}</p>}
+          <Button disabled={pending} onClick={() => submit("demo", {})}>
+            {pending ? "Connecting…" : "Try a private demo"}
+          </Button>
+        </div>
+      </main>
+    );
+  }
   return (
     <main className="wrap py-10 md:py-20">
       <div className="max-w-md mx-auto stack panel">

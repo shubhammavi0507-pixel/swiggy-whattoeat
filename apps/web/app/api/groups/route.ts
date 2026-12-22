@@ -23,7 +23,11 @@ async function proxy(req: NextRequest) {
   const origin = req.headers.get("origin");
   const allowed =
     process.env.WEB_ORIGIN ||
-    req.nextUrl.protocol + "//" + req.headers.get("host");
+    (process.env.NEXT_PUBLIC_GUEST_DEMO === "1"
+      ? "https:"
+      : req.nextUrl.protocol) +
+      "//" +
+      req.headers.get("host");
   if (
     req.headers.get("x-wte-group") !== "1" ||
     (req.method !== "GET" && origin !== allowed)
