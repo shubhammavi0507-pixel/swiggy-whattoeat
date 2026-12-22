@@ -101,5 +101,6 @@ Gate — all ten criteria have evidence, no unresolved safety or authorization f
 ## FastAPI Cloud deployment
 
 - [x] Configure the backend entry point, verify the upload file list and exercise the authenticated Next.js proxy locally.
+- [x] Include the FastAPI CLI in production dependencies and verify startup, health and proxy access with a clean locked install without dev packages.
 - [ ] Authenticate with FastAPI Cloud, check the available plan, deploy and verify guest checkout using the public Vercel origin.
 - [ ] Move temporary account state into shared durable storage before scaling beyond one instance.

@@ -195,7 +195,9 @@ To isolate a malformed environment file, run `apps/api/.venv/bin/python apps/api
 
 The backend deploys from `apps/api` with Python 3.12, `uv.lock` and the `main:app` entry point. Use the existing local commands above for development. The cloud entry point protects application routes with a shared secret. The root and `/v1/health/live` are public process checks.
 
-From the repository root, run these commands in the same terminal. Select the intended team and a free plan if available. Check pricing before creating resources. The CLI links the directory to your app. Keep the generated key in your password manager and set it in both hosting dashboards. Use at least 32 random ASCII characters.
+Keep `fastapi[standard]` in the runtime dependencies. Cloud starts the app with the FastAPI CLI installed from the project lockfile. To check startup locally, run `uv run --locked --no-dev fastapi run --host 127.0.0.1` from `apps/api` and check `http://127.0.0.1:8000/v1/health/live`. Stop the server with Ctrl+C.
+
+From the repository root, run these commands in the same terminal. Select the intended team and a free plan if available. Check pricing before creating resources. The CLI links the directory to your app. Generate a shared secret with `openssl rand -hex 32`. Keep the generated key in your password manager and set it in both hosting dashboards. Use at least 32 random ASCII characters.
 
 ```sh
 cd apps/api
