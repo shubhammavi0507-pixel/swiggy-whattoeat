@@ -1,0 +1,71 @@
+{
+  "restaurant_id": "351080bb-3720-5a2e-8815-415a774c6046",
+  "restaurant": "Tiffin Telescope",
+  "meals": [
+    {
+      "dish_id": "47a8106c-a2f4-5de6-809f-3f5619900fe2",
+      "dish": "Idli Sambar",
+      "score": 56,
+      "food": 4500,
+      "packaging": 300,
+      "delivery": 200,
+      "platform": 75,
+      "discount": 500,
+      "tax": 200,
+      "total": 4775
+    },
+    {
+      "dish_id": "47a8106c-a2f4-5de6-809f-3f5619900fe2",
+      "dish": "Idli Sambar",
+      "score": 56,
+      "food": 4500,
+      "packaging": 300,
+      "delivery": 200,
+      "platform": 75,
+      "discount": 500,
+      "tax": 200,
+      "total": 4775
+    },
+    {
+      "dish_id": "5619eb52-60aa-5fcc-a3e6-690df92a1967",
+      "dish": "Ghee Podi Idli",
+      "score": 64,
+      "food": 7000,
+      "packaging": 300,
+      "delivery": 200,
+      "platform": 75,
+      "discount": 500,
+      "tax": 325,
+      "total": 7400
+    },
+    {
+      "dish_id": "47a8106c-a2f4-5de6-809f-3f5619900fe2",
+      "dish": "Idli Sambar",
+      "score": 52,
+      "food": 4500,
+      "packaging": 300,
+      "delivery": 200,
+      "platform": 75,
+      "discount": 500,
+      "tax": 200,
+      "total": 4775
+    }
+  ],
+  "quote": {
+    "subtotal_paise": 20500,
+    "packaging_paise": 1200,
+    "delivery_paise": 800,
+    "platform_paise": 300,
+    "discount_paise": 2000,
+    "tax_paise": 925,
+    "total_paise": 21725,
+    "coupon_id": "3f66270f-216f-54d9-870e-72ae5c5c889c",
+    "policy_version": "demo-v2",
+    "expires_at": "2026-12-22T14:05:00Z"
+  },
+  "lowest": 52,
+  "combined": 228,
+  "separate": 27125,
+  "savings": 5400,
+  "eta_minutes": 16
+}

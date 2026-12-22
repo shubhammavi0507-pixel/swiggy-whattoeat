@@ -104,3 +104,8 @@ Gate — all ten criteria have evidence, no unresolved safety or authorization f
 - [x] Include the FastAPI CLI in production dependencies and verify startup, health and proxy access with a clean locked install without dev packages.
 - [ ] Authenticate with FastAPI Cloud, check the available plan, deploy and verify guest checkout using the public Vercel origin.
 - [ ] Move temporary account state into shared durable storage before scaling beyond one instance.
+
+## Hackathon presentation
+
+- [x] Capture the local demo, reproduce solo and group quotes, render and review both decks, and prepare scripts and judge answers in [presentation](../presentation/README.md).
+- [ ] Fill in team and event details, collect campus evidence and verify the public guest journey before adding a demo QR code.

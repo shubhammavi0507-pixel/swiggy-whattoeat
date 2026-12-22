@@ -1,0 +1,190 @@
+{
+  "intent": {
+    "hard_constraints": {
+      "budget_paise": 10000,
+      "budget_scope": null,
+      "diet": "vegetarian",
+      "excluded_foods": [],
+      "allergens": [],
+      "max_delivery_minutes": null,
+      "group_size": null
+    },
+    "soft_preferences": {
+      "tastes": [
+        "spicy"
+      ],
+      "hunger": null,
+      "meal_type": null,
+      "cuisines": [],
+      "nutrition": [],
+      "foods": []
+    },
+    "clarification_question": null,
+    "source": "local",
+    "fallback_reason": null
+  },
+  "picks": [
+    {
+      "dish_id": "8b0bfd16-596c-5d5a-96bb-fe73720b2a39",
+      "score": 60,
+      "points": {
+        "budget": 10,
+        "preference": 25,
+        "hunger": 8,
+        "delivery": 8,
+        "variety": 5,
+        "rating": 4
+      },
+      "shares": [
+        6650
+      ],
+      "quote": {
+        "subtotal_paise": 5000,
+        "packaging_paise": 300,
+        "delivery_paise": 800,
+        "platform_paise": 300,
+        "discount_paise": 0,
+        "tax_paise": 250,
+        "total_paise": 6650,
+        "coupon_id": null,
+        "policy_version": "demo-v2"
+      },
+      "dish_ids": [
+        "8b0bfd16-596c-5d5a-96bb-fe73720b2a39"
+      ],
+      "names": [
+        "Sev Puri"
+      ],
+      "eta_minutes": 27,
+      "reasons": [
+        "160 g \u00b7 low portion",
+        "27 min estimated",
+        "6 g protein \u00b7 270 kcal",
+        "\u20b933.50 below limit",
+        "Taste match \u00b7 spicy",
+        "Restaurant 4.5/5"
+      ],
+      "normalized": {
+        "budget": 0.335,
+        "preference": 1.0,
+        "hunger": 0.5,
+        "delivery": 0.55,
+        "variety": 0.5,
+        "rating": 0.9
+      },
+      "rating_tenths": 45
+    },
+    {
+      "dish_id": "7ab25051-dede-594b-a98a-3831b72f90cb",
+      "score": 59,
+      "points": {
+        "budget": 7,
+        "preference": 25,
+        "hunger": 8,
+        "delivery": 10,
+        "variety": 5,
+        "rating": 4
+      },
+      "shares": [
+        7575
+      ],
+      "quote": {
+        "subtotal_paise": 5500,
+        "packaging_paise": 300,
+        "delivery_paise": 1200,
+        "platform_paise": 300,
+        "discount_paise": 0,
+        "tax_paise": 275,
+        "total_paise": 7575,
+        "coupon_id": null,
+        "policy_version": "demo-v2"
+      },
+      "dish_ids": [
+        "7ab25051-dede-594b-a98a-3831b72f90cb"
+      ],
+      "names": [
+        "Aloo Kathi Roll"
+      ],
+      "eta_minutes": 18,
+      "reasons": [
+        "170 g \u00b7 low portion",
+        "18 min estimated",
+        "7 g protein \u00b7 330 kcal",
+        "\u20b924.25 below limit",
+        "Taste match \u00b7 spicy",
+        "Restaurant 4.2/5"
+      ],
+      "normalized": {
+        "budget": 0.2425,
+        "preference": 1.0,
+        "hunger": 0.5,
+        "delivery": 0.7,
+        "variety": 0.5,
+        "rating": 0.84
+      },
+      "rating_tenths": 42
+    },
+    {
+      "dish_id": "5619eb52-60aa-5fcc-a3e6-690df92a1967",
+      "score": 57,
+      "points": {
+        "budget": 4,
+        "preference": 25,
+        "hunger": 8,
+        "delivery": 11,
+        "variety": 5,
+        "rating": 4
+      },
+      "shares": [
+        8750
+      ],
+      "quote": {
+        "subtotal_paise": 7000,
+        "packaging_paise": 300,
+        "delivery_paise": 800,
+        "platform_paise": 300,
+        "discount_paise": 0,
+        "tax_paise": 350,
+        "total_paise": 8750,
+        "coupon_id": null,
+        "policy_version": "demo-v2"
+      },
+      "dish_ids": [
+        "5619eb52-60aa-5fcc-a3e6-690df92a1967"
+      ],
+      "names": [
+        "Ghee Podi Idli"
+      ],
+      "eta_minutes": 16,
+      "reasons": [
+        "210 g \u00b7 medium portion",
+        "16 min estimated",
+        "9 g protein \u00b7 330 kcal",
+        "\u20b912.50 below limit",
+        "Taste match \u00b7 spicy",
+        "Restaurant 4.4/5"
+      ],
+      "normalized": {
+        "budget": 0.125,
+        "preference": 1.0,
+        "hunger": 0.5,
+        "delivery": 0.7333333333333333,
+        "variety": 0.5,
+        "rating": 0.88
+      },
+      "rating_tenths": 44
+    }
+  ],
+  "mushroom_roll": {
+    "subtotal_paise": 9000,
+    "packaging_paise": 300,
+    "delivery_paise": 1200,
+    "platform_paise": 300,
+    "discount_paise": 1000,
+    "tax_paise": 400,
+    "total_paise": 10200,
+    "coupon_id": "f5fffe04-2d0a-5097-8957-e3f48c2408f9",
+    "policy_version": "demo-v2",
+    "expires_at": "2026-12-22T00:05:00Z"
+  }
+}
