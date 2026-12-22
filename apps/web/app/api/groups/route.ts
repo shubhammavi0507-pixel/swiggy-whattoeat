@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend-headers";
 import { randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
@@ -55,10 +56,7 @@ async function proxy(req: NextRequest) {
         redirect: "error",
         cache: "no-store",
         signal: AbortSignal.timeout(12000),
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + token,
-        },
+        headers: backendHeaders("Bearer " + token),
       },
     );
     if (!result.ok) return new Response(null, { status: result.status });

@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend-headers";
 import { NextRequest, NextResponse } from "next/server";
 const cookie = "wte_account";
 const access = ["demo", "register", "login"];
@@ -38,7 +39,7 @@ async function bridge(req: NextRequest) {
   )
     return new Response(null, { status: 404 });
   const token = req.cookies.get(cookie)?.value;
-  const headers = new Headers({ "Content-Type": "application/json" });
+  const headers = backendHeaders();
   if (token && !access.includes(action))
     headers.set("Authorization", "Bearer " + token);
   for (const name of ["X-Session", "Idempotency-Key"]) {

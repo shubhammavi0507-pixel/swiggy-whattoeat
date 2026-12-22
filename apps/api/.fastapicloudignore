@@ -1,0 +1,9 @@
+*
+!main.py
+!pyproject.toml
+!uv.lock
+!.python-version
+!app/
+!app/**/
+!app/**/*.py
+!app/catalogue/synthetic.txt

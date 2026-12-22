@@ -97,3 +97,9 @@ Gate — all ten criteria have evidence, no unresolved safety or authorization f
 
 - [x] Build the guest-only Docker image and check health, simulated HTTPS origin, password blocking, catalogue, imagery and mobile simulated checkout locally.
 - [ ] Verify the current free always-on allowance, deploy the root image to Northflank and check the public HTTPS URL after inactivity.
+
+## FastAPI Cloud deployment
+
+- [x] Configure the backend entry point, verify the upload file list and exercise the authenticated Next.js proxy locally.
+- [ ] Authenticate with FastAPI Cloud, check the available plan, deploy and verify guest checkout using the public Vercel origin.
+- [ ] Move temporary account state into shared durable storage before scaling beyond one instance.

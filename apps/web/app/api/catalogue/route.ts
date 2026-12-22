@@ -1,3 +1,4 @@
+import { backendHeaders } from "@/lib/backend-headers";
 import { z } from "zod";
 import type { components } from "../../../../../packages/contracts/api";
 type Schema = components["schemas"];
@@ -10,7 +11,7 @@ async function upstream<T>(path: string, body?: string): Promise<T> {
   const response = await fetch(url, {
     method: body ? "POST" : "GET",
     body,
-    headers: { "Content-Type": "application/json" },
+    headers: backendHeaders(),
     redirect: "error",
     cache: "no-store",
     signal: AbortSignal.timeout(path === "intent" ? 18000 : 8000),

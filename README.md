@@ -191,7 +191,42 @@ The prototype uses generated illustrations and fictional catalogue data. Nutriti
 
 To isolate a malformed environment file, run `apps/api/.venv/bin/python apps/api/check_providers.py gemini --prompt-key` in an interactive terminal. Paste only the new key at the hidden prompt. This runs the application's structured extraction checks with gemini-3.1-flash-lite for this process only. It does not save the key or change the running server. If successful, set that exact model and key on separate assignment lines in the private API file and restart FastAPI. Revoke any key printed by a malformed file warning.
 
-## Public hackathon demo on Northflank
+## FastAPI Cloud backend and Vercel frontend
+
+The backend deploys from `apps/api` with Python 3.12, `uv.lock` and the `main:app` entry point. Use the existing local commands above for development. The cloud entry point protects application routes with a shared secret. The root and `/v1/health/live` are public process checks.
+
+From the repository root, run these commands in the same terminal. Select the intended team and a free plan if available. Check pricing before creating resources. The CLI links the directory to your app. Keep the generated key in your password manager and set it in both hosting dashboards. Use at least 32 random ASCII characters.
+
+```sh
+cd apps/api
+uvx --from 'fastapi[standard]' fastapi login
+uvx --from 'fastapi[standard]' fastapi deploy
+```
+
+Set **WTE_PROXY_SECRET** in FastAPI Cloud as a secret. Alternatively use the following Bash commands to enter the same key privately after linking the app.
+
+```bash
+read -rsp 'Shared secret: ' wte_secret
+printf '%s' "$wte_secret" | uvx --from 'fastapi[standard]' fastapi cloud env set WTE_PROXY_SECRET --secret --value-stdin
+unset wte_secret
+```
+
+The API returns 503 on protected routes until configured. Keep the default fixture catalogue and local parser for the public demo. Enabling Gemini sends redacted prompts to Google and consumes quota. Set INTENT_PROVIDER=gemini, GEMINI_MODEL=gemini-3.1-flash-lite and GEMINI_API_KEY as a backend secret only after configuring usage limits. The upload excludes local environment files. No database credentials are required for the demo.
+
+Import the same GitHub repository in Vercel using the Next.js preset and root directory `apps/web`. Allow access to files outside the root so the build can read the workspace lockfile and shared contracts. Use the default Next.js output. Set the following variables and redeploy.
+
+| Vercel setting | Value |
+| --- | --- |
+| API_BASE_URL | The HTTPS origin printed by FastAPI Cloud, without /v1 or /docs |
+| WTE_PROXY_SECRET | Same secret as FastAPI Cloud, marked sensitive |
+| WEB_ORIGIN | Exact HTTPS origin of the frontend, without a trailing slash |
+| NEXT_PUBLIC_GUEST_DEMO | 1 for the guest demo with password forms disabled |
+
+Visit the frontend's `/api/health`, then `/api/catalogue` to check both connectivity and the shared key. Try a private demo and ask for veg dosa under ₹150. Never expose the shared key to the browser. The Next.js proxy checks origins and passes authentication to FastAPI. The shared key protects the backend from direct access. Public frontend routes still need rate limiting before broad use.
+
+**Storage limitation.** The cloud demo stores SQLite sessions, profiles, orders, feedback, analytics and groups in temporary files. Use one instance for demonstrations. Restarts and instance replacement can reset state, and replicas cannot share local files. Supabase Auth alone does not move the account ledger into PostgreSQL. Free plan availability and idle behavior depend on the host.
+
+## Alternative single-container demo on Northflank
 
 Use the root `Dockerfile` for a single guest-only web service. The separate `apps/api/Dockerfile` runs only FastAPI. The root image serves Next.js on port 3000, proxies to FastAPI on loopback, and uses synthetic data, local intent extraction and simulated checkout. No secrets or database provisioning are needed.
 
