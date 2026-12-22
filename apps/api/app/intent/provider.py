@@ -1,5 +1,6 @@
 """Only this server-side adapter knows Gemini's wire format or credentials."""
 
+import asyncio
 import os
 import re
 import time
@@ -51,10 +52,20 @@ class Gemini:
         self.url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         self.transport = transport
         self.resume_at = 0.0
+        self.unavailable_until = 0.0
+
+    def pause(self, seconds: int = 30) -> None:
+        self.unavailable_until = max(self.unavailable_until, time.monotonic() + seconds)
+
+    def check_ready(self) -> None:
+        now = time.monotonic()
+        if now < self.resume_at:
+            raise RateLimited
+        if now < self.unavailable_until:
+            raise Unavailable
 
     async def extract(self, text: str) -> Extraction:
-        if time.monotonic() < self.resume_at:
-            raise RateLimited
+        self.check_ready()
         body = {
             "systemInstruction": {"parts": [{"text": PROMPT}]},
             "contents": [{"role": "user", "parts": [{"text": text}]}],
@@ -72,11 +83,25 @@ class Gemini:
         async with httpx.AsyncClient(
             timeout=HTTP_TIMEOUT, transport=self.transport, follow_redirects=False
         ) as client:
-            response = await client.post(
-                self.url,
-                json=body,
-                headers={"x-goog-api-key": self.key.get_secret_value()},
-            )
+            for attempt in range(2):
+                response = await client.post(
+                    self.url,
+                    json=body,
+                    headers={"x-goog-api-key": self.key.get_secret_value()},
+                )
+                if response.status_code != 503:
+                    break
+                wait = response.headers.get("Retry-After")
+                if attempt or wait is not None:
+                    self.pause(
+                        int(wait)
+                        if wait and wait.isdecimal() and len(wait) <= 5
+                        else 30
+                    )
+                    raise Unavailable(503)
+                # The original request deadline covers backoff and both attempts.
+                await asyncio.sleep(1)
+                self.check_ready()
         if response.status_code == 429:
             wait = response.headers.get("Retry-After", "")
             self.resume_at = time.monotonic() + (

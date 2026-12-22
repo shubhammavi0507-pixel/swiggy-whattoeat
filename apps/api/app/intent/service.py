@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends
 from ..catalogue.routes import Response
 from .models import Extraction, HardConstraints, Intent, IntentRequest, SoftPreferences
 from .parser import LEFT, RIGHT, normalize, parse
-from .provider import Provider, RateLimited, Unavailable, configured_provider
+from .provider import Gemini, Provider, RateLimited, Unavailable, configured_provider
 
 router = APIRouter(prefix="/v1", tags=["Food intent"])
 PRIVATE = re.compile(
@@ -118,6 +118,8 @@ async def extract_intent(
     except RateLimited:
         local.fallback_reason = "rate_limited"
     except (TimeoutError, httpx.TimeoutException):
+        if isinstance(provider, Gemini):
+            provider.pause()
         local.fallback_reason = "timeout"
     except (ValueError, TypeError):
         local.fallback_reason = "invalid_response"

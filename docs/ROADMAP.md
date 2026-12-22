@@ -91,3 +91,4 @@ Gate — all ten criteria have evidence, no unresolved safety or authorization f
 - [x] Link assistant prompts to meal results, prioritize matches over incompatible mess entries and explain local fallback. Verified the spicy request at three Chromium viewport sizes.
 - [x] Allow slower Gemini responses and report latency and safe HTTP diagnostics in the provider check.
 - [x] Add isolated Gemini key prompt, handle multipart responses, and align assistant timeout limits.
+- [x] Bound Gemini 503 retries and verify local budget and diet enforcement during provider cooldown.

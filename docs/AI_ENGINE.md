@@ -55,3 +55,7 @@ For a fixed coupon and prefix length, merge states with identical net subtotal, 
 For example, two ₹45 idli servings have ₹6 packaging, ₹8 delivery, ₹3 platform fee, ₹10 coupon and ₹4 tax. Each pays ₹50.50. Two separate ₹61.25 quotes cost ₹122.50, so the group saves ₹21.50. A ₹50 cap disqualifies that allocation.
 
 For the current IST window, inclusive of start and exclusive of end, check the verified prepaid main dish. Sides alone are insufficient. Personal submissions require confirmation and prepaid coverage. Check explicit diet and dish requests, listed dislikes, meal type, taste, cuisine and portion. Unverified requirements block a positive mess recommendation. Show avoided cost equal to the selected eligible alternative’s F only if a compatible included dish exists. Do not infer prep time or call a missing menu free. Keep mess decisions separate from orders.
+
+### Generation outages
+
+A 503 without Retry-After gets one retry after one second, using the same model, redacted text and original deadline. A second 503 or an app timeout pauses hosted extraction for 30 seconds in that worker. A 503 with Retry-After skips the retry and uses the server delay for numeric values up to five digits, otherwise 30 seconds. During the pause the local parser still evaluates each new request. The next request after the pause tries Gemini again. The standalone check exits unsuccessfully on local fallback because it specifically verifies live structured extraction.

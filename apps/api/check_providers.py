@@ -43,6 +43,7 @@ async def gemini() -> None:
     model = configured_provider()
     if model is None:
         raise SystemExit("Set INTENT_PROVIDER=gemini, GEMINI_MODEL and GEMINI_API_KEY")
+    print("Checking structured food extraction. Each language has a 45s deadline.")
     for language, prompt, cap in (
         ("English", "Something filling under 80 rupees.", 7999),
         ("Hindi", "मुझे ₹१०० तक तीखा शाकाहारी खाना चाहिए, २० मिनट में", 10000),
@@ -53,6 +54,10 @@ async def gemini() -> None:
         result = await extract_intent(prompt, check, timeout=HTTP_TIMEOUT)
         elapsed = monotonic() - start
         if result.source != "gemini" or result.hard_constraints.budget_paise != cap:
+            if check.detail == "HTTP 503":
+                print(
+                    "Gemini generation is temporarily unavailable. Local meal recommendations remain available. Check again later."
+                )
             raise SystemExit(
                 f"{language} failed ({result.fallback_reason or 'budget'}) after {elapsed:.1f}s {check.detail}".rstrip()
             )

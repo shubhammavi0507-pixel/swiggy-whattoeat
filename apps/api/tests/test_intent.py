@@ -408,3 +408,38 @@ def test_low_latency_setting_only_for_flash_lite(model: str) -> None:
 
     client = Gemini(SecretStr("fixture"), model, httpx.MockTransport(handle))
     assert asyncio.run(extract_intent("veg", client)).source == "gemini"
+
+
+def test_generation_recovers_on_single_retry() -> None:
+    calls = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        calls.append(request.content)
+        if len(calls) == 1:
+            return httpx.Response(503)
+        return answer('{"facts":[{"field":"diet","span":"veg"}]}')
+
+    client = Gemini(SecretStr("fixture"), "test", httpx.MockTransport(handle))
+    result = asyncio.run(extract_intent("veg under ₹100", client))
+    assert result.source == "gemini" and result.hard_constraints.budget_paise == 9999
+    assert len(calls) == 2 and calls[0] == calls[1]
+
+
+@pytest.mark.parametrize("headers,count", [({}, 2), ({"Retry-After": "60"}, 1)])
+def test_generation_outage_skips_next_call(headers: dict[str, str], count: int) -> None:
+    requests: list[httpx.Request] = []
+    client = gemini(httpx.Response(503, headers=headers), requests)
+    for text in ["veg under ₹100", "vegan under ₹80"]:
+        result = asyncio.run(extract_intent(text, client))
+        assert result.source == "local" and result.fallback_reason == "unavailable"
+        assert result.hard_constraints == parse(text).hard_constraints
+    assert len(requests) == count
+
+
+def test_retry_must_fit_deadline_and_cools_down() -> None:
+    calls: list[httpx.Request] = []
+    client = gemini(httpx.Response(503), calls)
+    result = asyncio.run(extract_intent("veg", client, timeout=0.1))
+    assert result.fallback_reason == "timeout"
+    assert asyncio.run(extract_intent("veg", client)).fallback_reason == "unavailable"
+    assert len(calls) == 1
